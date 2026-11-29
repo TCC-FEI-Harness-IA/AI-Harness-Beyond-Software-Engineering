@@ -6,7 +6,7 @@ A [FIGURA 2: Fluxo conceitual do Ralph Wiggum Loop adaptado em três macrofases 
 
 [FIGURA 2: Fluxo conceitual do Ralph Wiggum Loop adaptado — alinhado à Figura 1 do artigo resumido e ao diagrama atualizado em `docs/paper/diagrams/ralph_loop_desenho.excalidraw`]
 
-Para ilustrar concretamente o comportamento conceitual de cada etapa ao longo desta seção, adota-se o seguinte input de referência:
+Para ilustrar de forma didática a mecânica de cada etapa sem introduzir sobrecarga de domínio específico, adota-se ao longo desta seção o exemplo simplificado abaixo (enquanto rastros completos de execuções reais dos experimentos são examinados na Seção~VII.C):
 
 > **Exemplo de referência (Entrada do usuário):**
 > *Qual dos seguintes números é simultaneamente primo, par e maior que 2?*

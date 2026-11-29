@@ -25,7 +25,7 @@ A [FIGURA 7: Composição dos resultados não corretos por fluxo e causas termin
 O esgotamento das cinco tentativas de uma mesma tarefa constitui a principal causa terminal de falha do *harness*. Embora a arquitetura preveja um registro de resultados aprovados e tarefas revisoras, **essas revisões só podem ser acionadas na etapa C.2, inatingível enquanto alguma tarefa da fila permanecer reprovada em B.2**. Consequentemente, quando uma tarefa inicial é aprovada com erro técnico e seus fatos ingressam nos aprendizados pontuais, a tarefa integradora final confronta a premissa incorreta herdada com as alternativas do enunciado; não encontrando correspondência coerente, B.1 recusa escolher ou força um ajuste inconsistente, e B.2 reprova cinco vezes consecutivas até o encerramento *fail-closed*.
 
 Dos 16 impasses registrados:
-- **12 originaram-se diretamente de erro prévio aprovado (*upstream*):** em uma questão de Matemática do ENEM 2023, a primeira tarefa assumiu incorretamente 8 bolinhas em vez de 16 em uma urna e foi aprovada, conduzindo a um total ($72$) ausente das alternativas e travando a tarefa final nas cinco tentativas ($100{,}7\text{ mil}$ *tokens*; a inferência direta acertou). Em Química do ITA 2025, um número de oxidação incorreto para o ácido fórmico ($+3$ em vez de $+2$) aprovado na primeira etapa bloqueou a tarefa seguinte cinco vezes ($105{,}0\text{ mil}$ *tokens*; a direta acertou). O mesmo padrão reproduziu-se em outra questão de Química do ITA 2024 e em nove itens de ciências do GPQA Diamond.
+- **12 originaram-se diretamente de erro prévio aprovado (*upstream*):** além do caso de Matemática do ENEM 2023 detalhado passo a passo como Estudo de Caso 2 na Seção~VII.C (no qual um erro de contagem aprovado em T1 levou a $n = 72$ e travou T3 nas cinco tentativas, consumindo $100{,}7\text{ mil}$ *tokens*), padrão idêntico ocorreu em Química do ITA 2025 — onde um número de oxidação incorreto para o ácido fórmico ($+3$ em vez de $+2$) aprovado na primeira etapa bloqueou a tarefa seguinte cinco vezes ($105{,}0\text{ mil}$ *tokens*; a inferência direta acertou) —, em outra questão de Química do ITA 2024 e em nove itens de ciências do GPQA Diamond.
 - **3 decorreram de rigidez literal excessiva dos critérios planejados:** em uma questão de Matemática do ITA 2024, a etapa B.1 obteve a alternativa correta **em todas as cinco tentativas**, mas um critério planejado exigia igualdade estrita com um domínio mais amplo, levando B.2 a reprovar a solução correta cinco vezes consecutivas até abortar a sessão ($116{,}8\text{ mil}$ *tokens*). Fenômeno análogo rejeitou respostas corretas já na primeira tentativa em uma questão de Geografia do ENEM 2024 e em um item do GPQA.
 - **1 decorreu de falha local de convergência na primeira tarefa:** cinco reprovações consecutivas na atribuição espectral de RMN em uma questão do GPQA.
 
@@ -53,7 +53,35 @@ Completam o total de 31 falhas: duas violações de formatação na entrega fina
 
 ---
 
-## C. Limitações do Estudo
+## C. Estudos de Caso Reais: Rastro de um Resgate versus um Impasse
+
+Para concretizar empiricamente o comportamento passo a passo da arquitetura descrita na Seção~III, contrastam-se abaixo os rastros integrais de duas questões reais do conjunto de Vestibulares brasileiros: um resgate bem-sucedido no ITA (com intervenção ativa da auditoria de plano A.3) e uma falha operacional *fail-closed* no ENEM (ilustrando o impasse em B.2).
+
+### 1. Estudo de Caso 1 — Resgate com correção de plano em A.3 (Física, ITA 2024)
+
+**Problema:** dadas duas bases de lançamento de foguete — a primeira no equador terrestre e a segunda na latitude $60^\circ$ — e as constantes gravitacionais usuais, pede-se a melhor estimativa da razão entre os impulsos necessários para lançar um foguete ao espaço partindo **da primeira base e da segunda base** (alternativas: A) $1{,}08$; B) $0{,}98$; C) $0{,}87$; D) $0{,}76$; E) $0{,}68$; gabarito **B**).
+
+- **Inferência direta ($1.258$ *tokens*, erro — alternativa A):** calculou corretamente as variações de velocidade necessárias no equador ($\approx 10.735\text{ m/s}$) e na latitude $60^\circ$ ($\approx 10.967{,}5\text{ m/s}$), mas **inverteu a ordem da razão pedida**, computando $10.967{,}5 / 10.735 \approx 1{,}0216$, e marcou a opção mais próxima acima de $1$ (**A — $1{,}08$**).
+- **Inferência orquestrada ($95.185$ *tokens*, $17$ chamadas, acerto — alternativa B):**
+  - *Planejamento (A.1 $\rightarrow$ A.2 $\rightarrow$ A.3 $\rightarrow$ A.2 $\rightarrow$ A.3 $\rightarrow$ A.4):* o primeiro plano candidato gerado em A.2 (temperatura $0{,}0$) impunha de antemão o lançamento na direção leste sem investigação prévia. A auditoria semântica **A.3 reprovou esse candidato** por violação de neutralidade e aplicabilidade, apontando que a direção de lançamento não constava no enunciado e precisava ser justificada. Em nova janela com temperatura escalada para $0{,}5$, A.2 reformulou o plano em três tarefas investigativas (T1: velocidades tangenciais das duas bases; T2: velocidade de escape e comparação entre direções de lançamento; T3: razão dos impulsos da primeira para a segunda base e correspondência às alternativas), aprovado por A.3. Em seguida, A.4 registrou literalmente as constantes, as alternativas e a ordem exata solicitada (*"partindo da primeira base e da segunda base"*).
+  - *Execução em Loop (B.1–B.4 em janelas isoladas):* T1 obteve $v_{\text{eq}} \approx 465{,}4\text{ m/s}$ e $v_{60^\circ} \approx 232{,}7\text{ m/s}$; T2 calculou $v_{\text{esc}} \approx 11{,}2\text{ km/s}$ e comparou explicitamente lançamento leste versus vertical (mostrando que o lançamento vertical levaria à razão unitária, incompatível com as opções); T3, guiada pelos aprendizados literais preservados, preservou a ordem correta da razão, obtendo $I_{\text{eq}} / I_{60^\circ} = 10.734{,}6 / 10.967{,}3 \approx 0{,}9788$ e associando-o por aproximação justificada à alternativa **B ($0{,}98$)**, com diferença de apenas $0{,}0012$. Todas as três tarefas foram aprovadas de primeira em B.2.
+  - *Criação da Resposta Final (C.1 e C.3):* a verificação global confirmou suficiência e consistência, e C.3 redigiu a resposta em português entregando **B**.
+
+### 2. Estudo de Caso 2 — Impasse em B.2 por erro anterior aprovado (Matemática, ENEM 2023)
+
+**Problema:** em uma promoção, o cliente ganha ao retirar uma bolinha preta de cada uma de duas urnas, A (probabilidade inicial de $20\%$) e B (probabilidade inicial de $25\%$, contendo $4$ bolinhas pretas). Deseja-se adicionar o número mínimo de bolinhas brancas à urna B para que a probabilidade de vitória seja $\le 1\%$ (alternativas: A) $20$; B) $60$; C) $64$; D) $68$; E) $80$; gabarito **C**).
+
+- **Inferência direta ($1.049$ *tokens*, acerto — alternativa C):** deduziu corretamente o total inicial da urna B ($4 / T = 0{,}25 \Rightarrow T = 16$, logo $12$ brancas), montou $4 / (16 + x) \le 0{,}05 \Rightarrow x \ge 64$ e acertou **C ($64$)**.
+- **Inferência orquestrada ($100.712$ *tokens*, $20$ chamadas, falha *fail-closed*):**
+  - *Planejamento (A.1–A.4):* o plano em três tarefas (T1: formular a probabilidade pós-alteração; T2: resolver a inequação para o inteiro mínimo; T3: associar o resultado às alternativas) foi aprovado de primeira em A.3, e A.4 registrou fielmente todos os dados literais, inclusive os $25\%$ iniciais e as $4$ bolinhas pretas na urna B.
+  - *Propagação silenciosa do erro em T1 e T2:* em janela isolada, T1 assumiu erroneamente que a urna B possuía apenas $4$ bolinhas brancas originais ($8$ bolinhas no total, em vez de $16$), escrevendo $P = 0{,}20 \cdot 4/(8+n)$. **A verificação B.2 aprovou T1 sem detectar o erro**, gravando a fórmula incorreta na memória de aprendizados pontuais. A partir dessa premissa herdada, T2 resolveu algebricamente a inequação recebida com rigor interno, chegando a $n = 72$ — igualmente aprovada por B.2.
+  - *Impasse terminal em T3:* na etapa final do loop, T3 confrontou o valor herdado ($72$) com as alternativas $\{20, 60, 64, 68, 80\}$ e declarou corretamente que nenhuma delas coincide com $72$, recusando-se a escolher uma letra. B.2 reprovou a tentativa porque os critérios exigiam selecionar uma alternativa válida de A a E. O ciclo repetiu-se nas **cinco tentativas permitidas** (com retentativas a temperatura $1{,}0$) com o mesmo diagnóstico. Como o mecanismo de revisão corretiva só é acessível em C.2 — após o encerramento de toda a Fase B —, o *harness* não pôde questionar T1 e abortou a sessão sem resposta final após consumir quase $96\times$ mais *tokens* que a inferência direta.
+
+Esses dois rastros resumem a dualidade estrutural observada em todo o estudo: a decomposição auditada e a preservação literal de premissas elevam a precisão em problemas técnicos suscetíveis a inversões ou atalhos (Estudo de Caso 1), mas a ausência de retorno corretivo antecipado quando a verificação local deixa passar um erro inicial converte falhas simples em impasses irrecuperáveis de alto custo (Estudo de Caso 2).
+
+---
+
+## D. Limitações do Estudo
 
 Uma interpretação rigorosa das evidências exige explicitar seis limitações metodológicas e experimentais:
 
@@ -66,7 +94,7 @@ Uma interpretação rigorosa das evidências exige explicitar seis limitações 
 
 ---
 
-## D. Hipóteses Técnicas de Melhoria (H1 a H6)
+## E. Hipóteses Técnicas de Melhoria (H1 a H6)
 
 Cada mecanismo de falha diagnosticado nesta seção fundamenta uma hipótese técnica testável para evoluir a arquitetura, sintetizada na [TABELA VII: Mapeamento entre padrões empíricos de falha ou regressão e hipóteses técnicas de melhoria (H1 a H6)].
 
