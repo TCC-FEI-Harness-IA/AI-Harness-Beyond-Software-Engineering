@@ -6,7 +6,7 @@ A [FIGURA 2: Fluxo conceitual do Ralph Wiggum Loop adaptado em três macrofases 
 
 [FIGURA 2: Fluxo conceitual do Ralph Wiggum Loop adaptado — alinhado à Figura 1 do artigo resumido e ao diagrama atualizado em `docs/paper/diagrams/ralph_loop_desenho.excalidraw`]
 
-Para ilustrar de forma didática a mecânica de cada etapa sem introduzir sobrecarga de domínio específico, adota-se ao longo desta seção o exemplo simplificado abaixo (enquanto rastros completos de execuções reais dos experimentos são examinados na Seção~VII.C):
+Para ilustrar de forma didática a mecânica de cada etapa sem introduzir sobrecarga de domínio específico, adota-se ao longo desta seção o exemplo simplificado abaixo (enquanto rastros completos de execuções reais dos experimentos são examinados na Seção~VI.C):
 
 > **Exemplo de referência (Entrada do usuário):**
 > *Qual dos seguintes números é simultaneamente primo, par e maior que 2?*
@@ -63,7 +63,7 @@ Com o plano de ação estruturado e validado, a etapa A.4 executa em janela isol
 
 ## B. Execução em Loop
 
-A macrofase de Execução em Loop preserva a estrutura iterativa do paradigma original, mas adapta o mecanismo de conclusão de cada unidade de trabalho. Na formulação original, a conclusão de uma história de usuário é verificada por meio da execução de testes automatizados e da análise dos critérios de aceite associados ao código produzido. No fluxo adaptado, como não há código a ser testado, o modelo resolve a tarefa selecionada e, em seguida, verifica se o resultado satisfaz os critérios de aceite individuais definidos no planejamento (A.2) e a validade técnica exigida pelo *harness*. Caso algum critério não seja atingido, a tarefa é refeita até que todos sejam satisfeitos ou até o limite de tentativas. Para conter o *context rot*~\cite{hong2025context}, cada tarefa, bem como cada etapa dentro do loop, inicia em uma janela de contexto limpa (*Fresh Context*), recebendo do histórico anterior apenas os aprendizados pontuais registrados (política detalhada na Seção~IV.A).
+A macrofase de Execução em Loop preserva a estrutura iterativa do paradigma original, mas adapta o mecanismo de conclusão de cada unidade de trabalho. Na formulação original, a conclusão de uma história de usuário é verificada por meio da execução de testes automatizados e da análise dos critérios de aceite associados ao código produzido. No fluxo adaptado, como não há código a ser testado, o modelo resolve a tarefa selecionada e, em seguida, verifica se o resultado satisfaz os critérios de aceite individuais definidos no planejamento (A.2) e a validade técnica exigida pelo *harness*. Caso algum critério não seja atingido, a tarefa é refeita até que todos sejam satisfeitos ou até o limite de tentativas. Para conter o *context rot*~\cite{hong2025context}, cada tarefa, bem como cada etapa dentro do loop, inicia em uma janela de contexto limpa (*Fresh Context*), recebendo do histórico anterior apenas os aprendizados pontuais registrados (política detalhada na Seção~III.D).
 
 ### 1. Seleção e resolução da tarefa (B.1)
 
@@ -129,3 +129,30 @@ Aprovado o conjunto em C.1, a etapa C.3 redige a resposta final ao usuário a pa
 A síntese veda a introdução de qualquer novo raciocínio analítico e incorpora um **protocolo interno de checagem de fidelidade em sete pontos**: (1) cobertura integral de cada parte do pedido sobre conteúdo aprovado; (2) preservação fiel de sentido, sinais, unidades, condições e qualificadores; (3) distinção transparente entre valor calculado e escolha aprovada por aproximação ou melhor ajuste; (4) correspondência literal exata de identificadores frente às anotações do enunciado; (5) respeito à fronteira entre conferência literal e seleção analítica (proibindo novas decisões); (6) coerência entre eventual justificativa apresentada e a conclusão final; e (7) revisão final de todos os identificadores escritos e do formato exigido pelo usuário ou protocolo de avaliação.
 
 > **Exemplo (C.3):** Com as quatro tarefas aprovadas em C.1, o registro consolidado estabelece que a interseção dos conjuntos é vazia e corresponde à opção de negação das alternativas numéricas. Após conferir o identificador literal registrado no enunciado (*D) Nenhuma das anteriores*), C.3 apresenta **D) Nenhuma das anteriores** no formato solicitado, encerrando a execução sem expor etapas internas do *harness*.
+
+---
+
+## D. Políticas Operacionais e Mecanismos de Contenção
+
+Para viabilizar a execução controlada e reproduzível do fluxo acima, quatro decisões operacionais governam transversalmente todas as macrofases:
+
+1. **Isolamento de contexto e padronização instrucional em inglês:** toda transição entre subetapas (A.1 a C.3), toda troca de tarefa e toda retentativa após reprovação abrem uma janela de conversação limpa (*Fresh Context*), descartando o histórico bruto anterior. A única exceção controlada ocorre na recuperação imediata de saída estruturalmente malformada dentro de uma mesma chamada. Além disso, todas as instruções internas das dez etapas foram padronizadas em **inglês** — com base em evidências de maior estabilidade inferencial em cenários multilíngues~\cite{shi2023multilingualcot, liu2025contentformat} — preservando o idioma original do usuário na resposta final via A.1 e C.3. Como contrapartida, o detalhamento de rubricas e checagens resultou em instruções extensas (de aproximadamente $670$ palavras em A.1/A.4 até $2.300$ em B.1 e $3.050$ em B.2), estabelecendo um piso elevado de *tokens* de entrada a cada nova janela (quantificado na Seção~V).
+2. **Contrato estruturado de saída e recuperação de defeitos:** para que transições, dependências, revisões e decisões de aprovação sejam processadas de forma determinística, todas as etapas comunicam-se com o modelo por meio de saída estruturada (JSON). A validação aplica um reparo sintático estritamente conservador (limitado a delimitadores finais ausentes quando não há truncamento de geração, sem jamais fabricar campos ou alterar vereditos), verifica integridade de esquema, referências e coerência lógica entre decisão e critérios, e classifica eventuais recusas em erro sintático, violação de contrato ou truncamento — acionando até **duas chamadas corretivas** na mesma janela com temperatura $1{,}0$.
+3. **Limites operacionais, temperatura dinâmica e política *fail-closed*:** para impedir ciclos infinitos e explosão de custos, o *harness* impõe limites rígidos combinados a uma política estritamente ***fail-closed***: ao atingir qualquer teto ou esgotar a recuperação estrutural, a sessão encerra-se explicitamente sem entregar resposta final, evitando promover soluções não verificadas. A [TABELA I: Mecanismos de contenção operacional, limites de orçamento e política dinâmica de temperatura do harness] consolida esses limites e a política de escalonamento de temperatura adotada para romper repetições determinísticas quando a temperatura base é nula ($0{,}0$). Observa-se ainda que, na configuração avaliada, cada chamada individual herda todo o saldo remanescente do orçamento global de *tokens* e o limite temporal de $600\text{ s}$ é verificado apenas entre chamadas (controle não preemptivo) — aspecto retomado na análise de falhas da Seção~VI.B.
+
+[TABELA I: Mecanismos de contenção operacional, limites de orçamento e política dinâmica de temperatura do harness]
+
+| Dimensão | Mecanismo / Condição Operacional | Limite ou Política Adotada |
+|---|---|---|
+| **Contenção de ciclos** | Planos candidatos em Planejamento (A.2 $\rightleftarrows$ A.3) | Máximo de **5** planos candidatos por sessão. |
+| **Contenção de ciclos** | Tentativas por tarefa na Execução (B.1 $\rightleftarrows$ B.2) | Máximo de **5** tentativas de resolução por tarefa. |
+| **Contenção de ciclos** | Rodadas de planejamento adicional (C.2) | Máximo de **2** rodadas complementares por sessão. |
+| **Contenção de escopo** | Tarefas acumuladas na sessão | Teto de **12** tarefas (incluindo tarefas adicionais e revisoras). |
+| **Contenção de recursos** | Invocações totais ao modelo de linguagem | Teto de **60** chamadas por sessão. |
+| **Contenção de recursos** | Reserva de orçamento para síntese final (C.3) | Reserva mínima de **4.000** *tokens* dentro do teto global da sessão. |
+| **Contenção temporal** | Tempo máximo por sessão | Limite nominal de **600 s**, verificado nas transições entre chamadas. |
+| **Recuperação estrutural** | Retentativas por saída malformada ou fora de contrato | Até **2** chamadas corretivas na mesma janela por invocação recusada. |
+| **Política de temperatura** | Etapas regulares e todos os verificadores (A.1, A.3, A.4, B.1 inicial, B.2, B.4, C.1–C.3) | Temperatura base da sessão ($0{,}0$ nos experimentos). |
+| **Política de temperatura** | Revisão semântica de plano em A.2 após reprovação de A.3 | Escalonamento progressivo: candidato 2 a **$0{,}5$**; candidatos 3 a 5 a **$1{,}0$**. |
+| **Política de temperatura** | Retentativa de tarefa em B.1 após reprovação de B.2 e recuperação de formato | Temperatura elevada (**$1{,}0$**), retornando à temperatura base na etapa seguinte. |
+| **Política de encerramento** | Atingimento de qualquer limite ou esgotamento de recuperação | ***Fail-closed***: encerramento explícito sem entrega de resposta final. |
