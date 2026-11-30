@@ -168,16 +168,14 @@
 
 \autores{Hugo Emílio Nomura, Pedro Henrique Correia de Oliveira,\\
 Pedro Henrique Satoru Lima Takahashi, Vitor Monteiro Vianna}\par
-\filiacao{Ciência da Computação -- Centro Universitário FEI, \textit{campus} São Bernardo do Campo}\par
+\filiacao{Ciência da Computação -- Centro Universitário FEI, \textit{campus} São Paulo}\par
 \email{unifhnomura@fei.edu.br, unifpoliveira@fei.edu.br, unifptakahashi@fei.edu.br, unievvianna@fei.edu.br}\par\smallskip
 \orientador{Orientador: Charles Henrique Porto Ferreira}\par
 \filiacao{Departamento de Ciência da Computação, Centro Universitário FEI}\par
 \email{cferreira@fei.edu.br}\par
 
 
-\resumo{Os \textit{Large Language Models} (LLMs), embora sejam em essência geradores probabilísticos de \textit{tokens}, alcançam ganhos expressivos de desempenho quando o processo de inferência é estruturado por \textit{harnesses} que incorporam planejamento, decomposição de tarefas e ciclos iterativos de verificação. Entretanto, arquiteturas que preservam o histórico completo de execução em uma única janela de contexto introduzem degradação progressiva da qualidade das respostas conforme o volume textual acumulado cresce, fenômeno denominado \textit{context rot}, que compromete a confiabilidade dos resultados em execuções longas.
-
-Este trabalho propõe, implementa e avalia empiricamente uma adaptação do \textit{Ralph Wiggum Loop}, paradigma de orquestração originalmente concebido para engenharia de software buscando mitigar o \textit{context rot} por meio de decomposição atômica, validação iterativa e reinicialização de contexto (\textit{Fresh Context}), para um fluxo generalista de resolução de perguntas em linguagem natural. A arquitetura resultante estrutura-se em três macrofases. O Planejamento (A) inclui definição de critérios gerais (A.1), decomposição em plano candidato com dependências lógicas explícitas (A.2), validação semântica do plano por rubrica fixa de sete princípios (A.3) e extração prévia de dados literais do enunciado (A.4). A Execução em Loop (B) emprega isolamento rigoroso de janela por invocação de etapa, critério fixo de validade técnica obrigatória, registro de resultados aprovados com suporte a revisões auditáveis, memória de aprendizados pontuais com procedência rastreável e escalonamento dinâmico de temperatura em retentativas. A Criação da Resposta Final (C) combina verificação global de suficiência e consistência (C.1), planejamento adicional com possibilidade de revisão corretiva de resultados prévios (C.2) e síntese fiel sobre registro consolidado imutável (C.3). A avaliação experimental comparou, de forma pareada, a inferência direta generativa (\textit{zero-shot}) e a inferência orquestrada pelo \textit{harness} com o DeepSeek-V4-Flash-0731, com raciocínio nativo desativado e temperatura base $0{,}0$, em questões de Vestibulares brasileiros, MMLU e GPQA Diamond. A acurácia foi aferida pela correspondência entre a alternativa selecionada e o gabarito oficial.}
+\resumo{O acúmulo de histórico na janela de contexto de modelos de linguagem de grande porte (LLMs) pode degradar a qualidade das respostas em execuções longas, fenômeno conhecido como \textit{context rot}. Este trabalho adapta o \textit{Ralph Wiggum Loop}, originalmente concebido para engenharia de software, à resolução de perguntas em linguagem natural. O \textit{harness} valida a decomposição da pergunta em tarefas, resolve e verifica cada tarefa em janelas de contexto novas e sintetiza a resposta com base nos resultados aprovados. Foram comparadas a inferência direta generativa (\textit{zero-shot}) e a orquestrada com o DeepSeek-V4-Flash-0731, com raciocínio nativo desativado e temperatura base $0{,}0$, em 743 questões pareadas de vestibulares brasileiros, MMLU e GPQA Diamond. Contando as falhas operacionais como erros, a acurácia do \textit{harness} foi de $85{,}73\%$, ante $87{,}75\%$ da direta ($-2{,}02$ pontos percentuais, $p=0{,}133$). Nos 711 pares sem falha, a acurácia foi de $89{,}45\%$ ante $88{,}19\%$ ($+1{,}27$ ponto percentual, $p=0{,}306$). Nesse recorte, o ganho observado chegou a $6{,}51$ pontos percentuais no GPQA Diamond e a $10{,}26$ no ITA, enquanto o MMLU perdeu $2{,}13$. O \textit{harness} registrou 31 falhas operacionais, ante duas da direta, e consumiu $98{,}36$ vezes os \textit{tokens} da direta nos pares sem falha. Os resultados indicam potencial em problemas técnicos de várias etapas e apontam a confiabilidade operacional e o custo como limites para o uso generalizado.}
 
 \keyword{\textit{Large Language Models} (LLMs). \textit{Ralph Wiggum Loop}. Sistemas Compostos de IA. Orquestração de Inferência. Decaimento de Contexto (\textit{context rot}). Avaliação em \textit{Benchmarks}.}
 
@@ -515,9 +513,155 @@ As métricas e análises são calculadas sobre os pares definidos por esses dois
 \begin{itemize}
 \item \textbf{Desempenho e incerteza.} Acurácia com intervalos de confiança de 95\% pelo método de \textcite{wilson1927inference}, diferença pareada em pontos percentuais ($\Delta$, definida como orquestrada menos direta), saldo líquido de acertos, contagem de \textbf{resgates} (direta erra e orquestrada acerta) e \textbf{regressões} (direta acerta e orquestrada erra), acompanhados das respectivas taxas de recuperação e regressão (com seus denominadores distintos explicitados).
 \item \textbf{Inferência estatística pareada.} Teste exato bilateral de \textcite{mcnemar1947sampling} sobre os pares discordantes ($\alpha = 0{,}05$), adequado à comparação de dois métodos sobre exatamente as mesmas instâncias. Nas análises estratificadas de múltiplos subgrupos, os valores-$p$ são tratados explicitamente como exploratórios, mencionando-se quando aplicável o ajuste para múltiplas comparações de \textcite{holm1979sequential}.
-\item \textbf{Custo computacional e latência.} Consumo total, média, desvio-padrão, mediana e intervalo interquartil (IQR) de \textit{tokens} (entrada e saída), multiplicador de \textit{tokens} entre os fluxos (tanto pela razão das medianas por bateria quanto pela razão das somas nos pares sem falha), \textit{tokens} adicionais por acerto líquido, latência média e mediana por questão, número médio de chamadas ao modelo e perfil de consumo por etapa (A.1 a C.3).
-\item \textbf{Análise estratificada e diagnóstico qualitativo.} Segmentação por regime de complexidade analítica, áreas do conhecimento (preservando a taxonomia original dos conjuntos e apresentando o reagrupamento complementar em exatas e tecnologia, biológicas e saúde, humanas e sociais e geral/interdisciplinar), bancas/disciplinas, quartis de \textit{tokens} da inferência direta (como indicador aproximado e independente de esforço de raciocínio) e variáveis internas de controle do \textit{harness} (incidência de reprovações em A.3 e B.2), complementada por inspeção qualitativa integral dos rastros das sessões de resgate, regressão e falha.
+\item \textbf{Custo computacional e latência.} Consumo total, média, desvio-padrão, mediana e quartis de \textit{tokens} (entrada e saída), razão entre as somas de \textit{tokens} por fluxo nos pares sem falha, \textit{tokens} adicionais por acerto líquido, latência média e mediana por questão, número médio de chamadas ao modelo e perfil de consumo por etapa (A.1 a C.3).
+\item \textbf{Análise estratificada e diagnóstico qualitativo.} Segmentação por regime de complexidade analítica, áreas do conhecimento (preservando a taxonomia original dos conjuntos e apresentando o reagrupamento complementar em exatas e tecnologia, biológicas e saúde, humanas e sociais e geral/interdisciplinar), bancas/disciplinas, quartis de \textit{tokens} da inferência direta (como indicador aproximado do esforço observado nesse fluxo) e variáveis internas de controle do \textit{harness} (incidência de reprovações em A.3 e B.2), complementada por inspeção qualitativa dos rastros das sessões de resgate, regressão e falha.
 \end{itemize}
+
+\section{Resultados experimentais}
+\label{sec:resultados}
+\renewcommand{\dbltopfraction}{0.82}
+
+\subsection{Cobertura das baterias}
+
+As baterias de novembro de 2026 produziram 743 pares de execução das 753 questões previstas. Nos vestibulares, ficaram sem par uma questão de Física do ITA 2025 e uma de Matemática do ENEM 2024, totalizando 268 de 270 questões avaliadas. No GPQA Diamond, oito questões de Química ficaram sem par, totalizando 190 de 198. O MMLU atingiu os 285 pares previstos após retomar parte da bateria interrompida pelo limite de crédito da API. Um item de Matemática universitária preservou esse bloqueio como resultado do fluxo orquestrado e foi contabilizado como falha operacional. Os dez itens sem par ficaram fora de ambas as avaliações, sem imputação de acerto ou erro.
+
+\subsection{Desempenho global e por conjunto}
+
+A Tabela~\ref{tab:acuracia_pareada} apresenta as acurácias e diferenças por conjunto. Na avaliação completa, o \textit{harness} acertou 637 de 743 questões ($85{,}73\%$, IC 95\% de Wilson de $83{,}0\%$ a $88{,}1\%$) e a direta acertou 652 ($87{,}75\%$, IC de $85{,}2\%$ a $89{,}9\%$). A diferença de $-2{,}02$ pontos percentuais (p.p.) corresponde a 15 acertos a menos. O \textit{harness} resgatou 36 dos 91 erros da direta ($39{,}6\%$) e regrediu em 51 dos 652 acertos ($7{,}8\%$). O teste exato de McNemar resultou em $p=0{,}133$.
+
+\begin{table*}[tb]
+  \centering
+  \caption{Acurácia pareada por conjunto nos dois cenários. $N$ indica o número de pares, Orq. corresponde à inferência orquestrada, $\Delta$ é a diferença de acurácia em p.p. e $p$ é o valor do teste exato bilateral de McNemar.}
+  \label{tab:acuracia_pareada}
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{5}{c}{Avaliação completa} & \multicolumn{5}{c}{Pares sem falha} \\
+    \cmidrule(lr){2-6}\cmidrule(l){7-11}
+    Conjunto & $N$ & Direta & Orq. & $\Delta$ & $p$ & $N$ & Direta & Orq. & $\Delta$ & $p$ \\
+    \midrule
+    Vestibulares & 268 & 95,52\% & 95,15\% & $-0{,}37$ & 1,000 & 260 & 96,15\% & 97,69\% & $+1{,}54$ & 0,219 \\
+    MMLU         & 285 & 89,82\% & 87,02\% & $-2{,}81$ & 0,152 & 282 & 90,07\% & 87,94\% & $-2{,}13$ & 0,286 \\
+    GPQA Diamond & 190 & 73,68\% & 70,53\% & $-3{,}16$ & 0,480 & 169 & 72,78\% & 79,29\% & $+6{,}51$ & 0,080 \\
+    \midrule
+    Global       & 743 & 87,75\% & 85,73\% & $-2{,}02$ & 0,133 & 711 & 88,19\% & 89,45\% & $+1{,}27$ & 0,306 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{figure*}[tb]
+  \centering
+  \includegraphics[width=0.94\textwidth]{../../analise/graficos_paper/01_resultado_global_e_benchmarks.png}
+  \caption{Diferença de acurácia entre inferência orquestrada e direta. A avaliação completa conta falhas como erros. A análise sem falhas exige alternativa válida dos dois fluxos. Valores positivos favorecem a orquestração.}
+  \label{fig:acuracia_pareada}
+\end{figure*}
+
+Dos 32 pares excluídos na análise condicional, 30 tiveram falha exclusiva do \textit{harness}, um teve falha de ambos os fluxos e um teve falha exclusiva da direta. Ao todo, houve 31 falhas na orquestrada e duas na direta. Nos pares com falha, a direta somou 25 acertos e a orquestrada, um, produzindo saldo de $-24$ acertos para o \textit{harness}. As falhas do \textit{harness} explicam 25 das 51 regressões totais ($49{,}0\%$). O GPQA concentrou 21 das 31 falhas do \textit{harness}, com 17 acertos da direta nesses itens. Nos vestibulares houve sete falhas da orquestrada, com seis acertos da direta. No MMLU, houve três falhas da orquestrada, com dois acertos da direta.
+
+Nos 711 pares sem falha, a inferência orquestrada acertou 636 questões ($89{,}45\%$, IC de $87{,}0\%$ a $91{,}5\%$) e a direta acertou 627 ($88{,}19\%$, IC de $85{,}6\%$ a $90{,}4\%$). Foram 35 resgates em 84 erros da direta ($41{,}7\%$) e 26 regressões em 627 acertos da direta ($4{,}1\%$), com saldo de nove questões e ganho de $1{,}27$ p.p. ($p=0{,}306$). Os testes globais foram inconclusivos ao nível de $5\%$ nos dois cenários. Como o recorte depende de quais pares concluíram sem falha, a melhora observada descreve esse subconjunto.
+
+A Figura~\ref{fig:acuracia_pareada} mostra a inversão de sinal no agregado, no GPQA Diamond e nos vestibulares. O GPQA respondeu por 11 acertos líquidos a mais entre os pares sem falha (22 resgates e 11 regressões). Os vestibulares somaram quatro (cinco resgates e uma regressão). O MMLU permaneceu desfavorável mesmo após o filtro, com seis acertos líquidos a menos (oito resgates e 14 regressões).
+
+\subsection{Custo computacional e latência}
+
+\begin{table*}[tb]
+  \centering
+  \caption{Consumo de \textit{tokens} e latência por questão na avaliação completa. DP indica o desvio-padrão, e os colchetes contêm o primeiro e o terceiro quartil. A última coluna apresenta as chamadas médias por sessão orquestrada.}
+  \label{tab:custo_por_conjunto}
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\textit{Tokens}} & \multicolumn{2}{c}{Duração (s)} & \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    Conjunto & Fluxo & Média $\pm$ DP & Mediana [Q1--Q3] & Média & Mediana & Chamadas \\
+    \midrule
+    Vestibulares & Direta & $730 \pm 371$ & 620 [545--763] & 2,06 & 1,77 & --- \\
+                 & Orquestrada & $56.313 \pm 24.452$ & 51.139 [36.715--64.738] & 39,08 & 35,18 & 12,7 \\
+    \addlinespace
+    MMLU         & Direta & $335 \pm 168$ & 287 [250--369] & 1,70 & 1,46 & --- \\
+                 & Orquestrada & $45.872 \pm 15.050$ & 45.421 [31.047--54.226] & 36,22 & 32,89 & 11,9 \\
+    \addlinespace
+    GPQA Diamond & Direta & $1.897 \pm 13.973$ & 731 [583--984] & 10,86 & 3,01 & --- \\
+                 & Orquestrada & $92.044 \pm 59.454$ & 76.538 [58.264--113.442] & 92,60 & 57,39 & 16,0 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{figure*}[tb]
+  \centering
+  \includegraphics[width=0.9\textwidth]{../../analise/graficos_paper/06_custo_e_ganho_de_acuracia.png}
+  \caption{Razão entre os totais de \textit{tokens} e diferença pareada de acurácia nos pares sem falha. As barras representam intervalos de 95\% aproximados, sem ajuste para múltiplas comparações. O ponto global agrega os três conjuntos.}
+  \label{fig:custo_acuracia}
+\end{figure*}
+
+Na avaliação completa, a inferência direta utilizou $651.365$ \textit{tokens} e a orquestrada, $45.653.918$, razão de $70{,}09$ entre os totais. A Tabela~\ref{tab:custo_por_conjunto} mostra a distribuição por conjunto. No GPQA, uma única falha da direta consumiu $193.303$ \textit{tokens} ($29{,}7\%$ do total desse fluxo) e durou $1.306$ segundos, elevando as médias de consumo e duração. A mesma questão também falhou por tempo na orquestrada.
+
+Entre os 711 pares sem falha, o consumo passou de $424.991$ para $41.800.522$ \textit{tokens}, fator de $98{,}36$, o equivalente a cerca de $4{,}60$ milhões de \textit{tokens} adicionais por acerto líquido. A duração mediana por questão passou de $1{,}75$ para $37{,}24$ segundos. Na Figura~\ref{fig:custo_acuracia}, o MMLU teve o maior multiplicador de consumo ($140{,}80$) e registrou perda de acurácia. O custo por acerto líquido foi de cerca de $3{,}56$ milhões de \textit{tokens} adicionais nos vestibulares ($76{,}91$ vezes o consumo direto) e $1{,}30$ milhão no GPQA ($99{,}06$ vezes).
+
+Nas $9.836$ chamadas do \textit{harness}, a Execução em Loop respondeu por $63{,}9\%$ do consumo total. A verificação local (B.2) foi a etapa mais onerosa ($25{,}1\%$ dos \textit{tokens}), seguida pela resolução das tarefas (B.1, $22{,}4\%$) e pelo registro dos aprendizados (B.4, $16{,}4\%$). O reenvio de instruções e de estado a cada janela elevou a proporção de \textit{tokens} de entrada. A verificação global (C.1) consumiu $10{,}4\%$ do total e aprovou $99{,}2\%$ das 725 chamadas. O planejamento adicional (C.2) foi acionado em cinco sessões ($0{,}67\%$ dos 743 pares), com revisões aplicadas em três ($0{,}40\%$).
+
+\subsection{Complexidade, área e comportamento dos verificadores}
+
+No agrupamento de maior complexidade analítica (GPQA Diamond, ITA e UNICAMP), a acurácia passou de $76{,}34\%$ para $83{,}48\%$ nos 224 pares sem falha ($+7{,}14$ p.p., 27 resgates e 11 regressões, $p$ nominal de $0{,}0139$). Na avaliação completa, esse mesmo agrupamento perdeu $1{,}21$ p.p. em 248 pares. O agrupamento MMLU, ENEM e FUVEST perdeu $2{,}42$ p.p. na avaliação completa e $1{,}44$ p.p. entre os pares sem falha. A prova de origem funciona aqui como aproximação da complexidade.
+
+O ITA ganhou $10{,}26$ p.p. em 39 pares sem falha, de $84{,}62\%$ para $94{,}87\%$, e manteve uma vantagem de $4{,}76$ p.p. nos 42 pares da avaliação completa. Na UNICAMP, o ganho de $6{,}25$ p.p. correspondeu a um acerto adicional em 16 pares. No GPQA sem falhas, Biologia teve o maior ganho percentual ($+16{,}67$ p.p. em 18 pares), enquanto Química obteve o maior saldo, com cinco acertos adicionais em 73 pares ($+6{,}85$ p.p.). Física obteve $+3{,}85$ p.p. em 78 pares. Na análise completa, as falhas inverteram os saldos de Química e Física do GPQA.
+
+No reagrupamento por área, os pares sem falha tiveram ganho de $3{,}76$ p.p. em Exatas e tecnologia ($+14$ acertos em 372 pares) e de $1{,}98$ p.p. em Biológicas e saúde ($+2$ em 101). Humanas e sociais perdeu $3{,}07$ p.p. ($-7$ em 228), e Geral/interdisciplinar empatou em $100\%$ nos dez pares. O agrupamento STEM da classificação original também mostrou ganho ($+3{,}74$ p.p. em 428 pares). Os valores-$p$ são exploratórios. Em Exatas e tecnologia, o $p$ nominal de $0{,}0336$ passou a $0{,}1342$ após o ajuste de Holm entre as quatro áreas. No ENEM, a direta já atingia $98{,}48\%$ nos 198 pares sem falha, e a orquestração perdeu $0{,}51$ p.p. Em Humanidades do MMLU, a perda foi de $7{,}69$ p.p. em 65 pares.
+
+Nos quartis crescentes de \textit{tokens} consumidos pela direta, calculados dentro de cada bateria, a diferença de acurácia sem falhas evoluiu de $-0{,}55$ para $+0{,}56$, $+1{,}70$ e $+3{,}39$ p.p. No terço de maior consumo da direta entre os pares válidos do GPQA (mais de 840 \textit{tokens}), o ganho atingiu $10{,}71$ p.p. em 56 pares. Esse corte também abrangeu 12 das 21 falhas do \textit{harness} no GPQA. Em todos os quartis da avaliação completa, o saldo foi desfavorável ao \textit{harness}. O padrão condicional é descritivo, e o consumo da direta também reflete a extensão do enunciado e da resposta.
+
+Nos pares sem falha com pelo menos uma reprovação em A.3, a orquestração teve saldo positivo nas três baterias ($+8{,}70$ p.p. nos vestibulares, $+3{,}85$ no MMLU e $+8{,}89$ no GPQA). O comportamento em B.2 foi distinto. Sem reprovações de tarefa, o ganho foi de $1{,}91$ p.p. no agregado e $9{,}40$ p.p. no GPQA. Com uma reprovação, houve empate em 20 pares. Entre as 28 sessões com pelo menos duas reprovações, 16 falharam. Nas 12 que concluíram com resposta válida em ambos os fluxos, a acurácia caiu de $75{,}00\%$ na direta para $41{,}67\%$ na orquestrada. Esses recortes foram definidos pelo comportamento observado durante a execução.
+
+\section{Discussão e limitações}
+\label{sec:discussao}
+
+\subsection{Mecanismos observados nos resgates}
+
+A auditoria A.3 reprovou ao menos um plano em 14 dos 36 resgates da avaliação completa ($38{,}9\%$). Os rastros mostram revisões que retiraram conclusões antecipadas e explicitaram condições da pergunta antes de executar as tarefas. Em problemas quantitativos, a decomposição também permitiu conferir conversões e premissas. Em um item de termoquímica do GPQA, a direta obteve $1.900\,\mathrm{kJ/mol}$ e marcou uma alternativa em $\mathrm{kJ/g}$ com o mesmo valor numérico. A orquestrada destinou uma tarefa à conversão pela massa molar de $166\,\mathrm{g/mol}$, obtendo $11{,}44\,\mathrm{kJ/g}$ e a alternativa correta.
+
+\textbf{Estudo de caso 1. Física do ITA 2024.} A questão pedia a razão entre os impulsos de lançamento a partir do equador e de uma base a $60^\circ$ de latitude, nessa ordem. A direta inverteu a razão e marcou A. Em A.3, o primeiro plano foi reprovado por assumir a direção de lançamento sem justificativa. O plano revisado separou a determinação das velocidades tangenciais, a comparação entre direções e o cálculo da razão, cuja ordem foi registrada em A.4. As três tarefas passaram de primeira em B.2, e a síntese entregou a alternativa B, correspondente a $0{,}98$. A execução orquestrada usou $95.185$ \textit{tokens} em 17 chamadas, ante $1.258$ \textit{tokens} da direta.
+
+\subsection{Falhas operacionais e regressões com resposta válida}
+
+\begin{figure*}[tb]
+  \centering
+  \includegraphics[width=0.94\textwidth]{../../analise/graficos_paper/05_erros_e_causas_das_falhas.png}
+  \caption{Composição dos resultados não corretos nos 743 pares (A) e motivos terminais das 31 falhas da inferência orquestrada (B). Um motivo terminal pode ser precedido por erros de conteúdo ou de planejamento.}
+  \label{fig:falhas_operacionais}
+\end{figure*}
+
+A Figura~\ref{fig:falhas_operacionais} distingue as respostas erradas válidas das falhas e apresenta o motivo terminal de cada falha da orquestração. O esgotamento de cinco tentativas da mesma tarefa somou 16 das 31 falhas ($51{,}6\%$). Em 12 desses 16 casos, um erro aprovado em tarefa anterior propagou-se até uma tarefa que ficou bloqueada. Outros três esgotamentos foram associados a critérios rígidos ou desalinhados com o enunciado, e um ocorreu por falta de convergência na primeira tarefa. No fluxo avaliado, o planejamento corretivo C.2 só se torna acessível após a conclusão da fase B, de modo que a retentativa local pode insistir sobre uma premissa que já ingressou no registro como resultado aprovado.
+
+\textbf{Estudo de caso 2. Matemática do ENEM 2023.} O item pedia o número mínimo de bolinhas brancas a acrescentar à segunda de duas urnas para reduzir a probabilidade de retirar uma preta de cada urna a, no máximo, $1\%$. A direta recuperou o total inicial de 16 bolinhas na segunda urna e obteve a alternativa correta, 64. Apesar de A.4 registrar os dados do enunciado, a primeira tarefa da orquestrada assumiu oito bolinhas, e B.2 aprovou a premissa. A segunda tarefa herdou esse total e obteve 72. A terceira verificou que o valor não aparecia entre as opções e esgotou cinco tentativas sem acesso à revisão em C.2. A sessão terminou sem alternativa válida após $100.712$ \textit{tokens} em 20 chamadas, ante $1.049$ \textit{tokens} da direta.
+
+Oito falhas ($25{,}8\%$) ocorreram por saídas incompatíveis com o contrato estruturado, inclusive defeitos repetidos após as solicitações de correção. Ao todo, o mecanismo de recuperação reparou 627 saídas por ausência de delimitadores de fechamento, e a validação recusou 162 saídas de um total de $9.836$ chamadas. Três falhas de tempo ($9{,}7\%$) ocorreram em B.1 no GPQA, com cerca de 178 mil a 324 mil \textit{tokens} de saída numa única chamada. O limite nominal de 600 segundos era verificado entre chamadas e as três sessões o ultrapassaram. As outras quatro falhas corresponderam a duas respostas finais inválidas, um esgotamento de tentativas de planejamento e um bloqueio de crédito do provedor.
+
+Entre as 26 regressões com alternativa válida, 20 ($76{,}9\%$) passaram por B.2 sem reprovação. Como o mesmo modelo gera e verifica a solução, um erro aceito pode continuar coerente com as etapas seguintes, em linha com as limitações da autovalidação discutidas por \textcite{huang2024selfcorrect}. Os rastros também mostram retentativas que descartaram uma conclusão inicialmente correta após reprovação. Em questões factuais ou interpretativas, a decomposição por vezes ampliou a atenção a exceções ou deslocou o foco do enunciado. Em um item de Geografia do ENEM, a resposta orquestrada descreveu a formação do relevo, mas perdeu de vista a condição de que ele deveria favorecer a ocupação humana.
+
+\subsection{Limites da interpretação}
+
+A avaliação usou um único modelo, com raciocínio nativo desativado, e uma execução por questão em cada fluxo. Assim, a variabilidade das retentativas com temperatura elevada ficou sem estimativa. A cobertura parcial dos vestibulares e do GPQA, a retomada do MMLU, os recortes pequenos e o efeito teto observado no ENEM limitam a generalização. A análise sem falhas descreve a qualidade das respostas válidas sob um filtro dependente dos fluxos. Os recortes de complexidade e área devem ser tratados como exploratórios. A inspeção apontou uma possível imprecisão de gabarito em um item de Física do MMLU sobre lançamento vertical. A avaliação preservou os gabaritos originais.
+
+O protocolo do GPQA solicita raciocínio prévio, o que diferencia esse conjunto dos demais. A comparação avaliou o \textit{harness} completo frente à inferência direta, sem controle de custo equivalente e sem ablação de \textit{Fresh Context}. A contribuição isolada do contexto novo, da decomposição, da verificação e do volume adicional de computação permanece indeterminada. A evidência quantitativa se restringe a questões de múltipla escolha. O desempenho em respostas discursivas e em outras famílias de modelos ainda requer avaliação.
+
+\subsection{Hipóteses de melhoria}
+
+\textbf{H1 e H2.} Acionar a revisão de resultados anteriores quando reprovações repetidas em B.2 indicarem incompatibilidade com premissas herdadas pode reduzir impasses. Comparar critérios mais objetivos, retentativas limitadas, desempate por amostragem e um verificador de outro modelo permitiria testar formas de reduzir tanto aprovações incorretas quanto rejeições de respostas válidas.
+
+\textbf{H3.} Um roteamento adaptativo pode reservar a orquestração para problemas técnicos de várias etapas. Compactar as instruções e executar C.1 condicionalmente são hipóteses para reduzir o consumo nos casos com menor demanda de verificação.
+
+\textbf{H4 e H5.} A geração restrita por esquema e mensagens de correção que apontem o trecho inválido podem diminuir as falhas estruturais. Um teto de saída por chamada e o cancelamento quando se esgotar o tempo restante da sessão podem conter as gerações que ultrapassam o limite temporal.
+
+\textbf{H6.} Experimentos com orçamento de \textit{tokens} equivalente devem comparar a inferência direta, \textit{Self-Consistency}~\cite{wang2023selfconsistency} e variantes do \textit{harness} com e sem \textit{Fresh Context}, preservando o pareamento por questão.
+
+\section{Conclusão e trabalhos futuros}
+\label{sec:conclusao}
+
+A adaptação do \textit{Ralph Wiggum Loop} mostrou-se viável para a resolução de perguntas de múltipla escolha fora da engenharia de software. Entre os pares sem falha, o ganho observado concentrou-se em problemas técnicos de maior complexidade, incluindo o GPQA Diamond ($+6{,}51$ p.p.) e o ITA ($+10{,}26$ p.p.), enquanto persistiram perdas no MMLU e em Humanas e sociais. Contar falhas como erros inverteu o resultado global de $+1{,}27$ para $-2{,}02$ p.p., com diferenças agregadas inconclusivas a $5\%$ em ambos os cenários. Nos pares sem falha, a orquestração exigiu $98{,}36$ vezes os \textit{tokens} da direta.
+
+O benefício observado depende, portanto, do tipo de pergunta e da capacidade de concluir o fluxo com uma resposta válida. As próximas avaliações devem testar a revisão antecipada de premissas, a robustez do contrato de saída e o roteamento seletivo. A comparação entre modelos, com raciocínio nativo habilitado e desabilitado, a inclusão de perguntas discursivas e as ablações sob orçamento equivalente permitem investigar a generalização dos ganhos e a contribuição de cada componente.
 
 \section{Referências}
 \printbibliography[heading=none]
