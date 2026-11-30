@@ -1,91 +1,137 @@
-\documentclass[a4paper,10pt,twocolumn]{article}
-
-% -------------------------------------------------
-% PACOTES BÁSICOS
-% -------------------------------------------------
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+% !TeX program = xelatex
+\documentclass[a4paper,10pt, twocolumn]{article}
+\usepackage[a4paper,top=2cm,bottom=3cm,left=2cm,right=2cm,footskip=0.8cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \usepackage{mathptmx,helvet}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\fi
 \usepackage[brazilian]{babel}
-
-\usepackage[
-    a4paper,
-    top=2cm,
-    bottom=3cm,
-    left=2cm,
-    right=2cm,
-    footskip=0.8cm
-]{geometry}
-
+\usepackage{csquotes,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
-\usepackage{float}
-\usepackage{placeins}
-\usepackage{caption}
-\usepackage[table]{xcolor}
+\usepackage{caption}    % Para personalizar legendas, opcional
+\usepackage{xcolor}
 \usepackage{fancyhdr}
-\usepackage{helvet}
-\usepackage{titlesec}
-\usepackage{paracol}
-\usepackage{indentfirst}
+\usepackage{titlesec}     % Para personalizar \section
+\usepackage[style=ieee, sorting=nty, language=portuguese]{biblatex}
+\definecolor{grayFEI}{HTML}{7F7F7F}
+\usepackage{indentfirst}  % Indenta o primeiro parágrafo
+\setlength{\parindent}{0.5cm}
 \usepackage{ragged2e}
-\usepackage{hyperref}
-\usepackage{csquotes}
-\usepackage{newtxtext,newtxmath}
-\usepackage{booktabs}
-\usepackage{microtype}
-\usepackage{enumitem}
-\usepackage{amsmath}
-
-% SVG
-\usepackage{svg}
-
-% Código
-\usepackage{listings}
-\usepackage{courier}
-
-% Blocos de exemplo
+\usepackage{array,enumitem,amsmath}
 \usepackage[skins,breakable]{tcolorbox}
 
-% -------------------------------------------------
-% AJUSTES DE LAYOUT
-% -------------------------------------------------
 
-% Evita esticamento vertical exagerado
-\raggedbottom
+%-------------------------- ESTILOS NÃO ALTERAR ------------------------------------------------%
+% Estilo para legendas de figura e tabela
+\captionsetup[figure]{
+  labelfont={color=azulFEI, bf, small, sf}, % "Figura" azul, negrito, Arial-like
+  textfont={small, sf},                    % Texto da legenda em Arial-like
+  font=footnotesize,                       % Tamanho aproximado de 9pt
+  labelsep=period,                         % "Figura 1." e não "Figura 1:"
+  name=Figura,                             % Tradução para "Figura"
+  justification=raggedright,              % Alinhado à esquerda
+  singlelinecheck=false                   % Garante alinhamento mesmo em uma linha
+}
 
-% Parâmetros permissivos para figuras
+\captionsetup[table]{
+  labelfont={color=azulFEI, bf, small, sf},
+  textfont={small, sf},
+  font=footnotesize,
+  labelsep=period,
+  name=Tabela,
+  justification=raggedright,
+  singlelinecheck=false
+}
+
+% Formatação section e subsection
+\titleformat{\subsection}
+  {\color{grayFEI}\normalfont\sffamily\selectfont\itshape\fontsize{10}{12}\selectfont}
+  {\thesubsection.}{0.2em}{}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\titleformat{\section}
+  {\color{azulFEI}\normalfont\sffamily\selectfont\bfseries\fontsize{11}{13}\selectfont} % Fonte Helvetica, tamanho 11pt, negrito
+  {\thesection.}{0.2em}{}
+\renewcommand{\thesection}{\Roman{section}}
+\titlespacing*{\section}
+{0pt}{10pt}{0pt}
+
+%Formatação Título
+\newcommand{\inovatitle}[1]{%
+  \noindent{\sffamily\bfseries\fontsize{18}{20}\selectfont\textcolor{azulFEI}{#1}\par}\vspace{12pt}
+}
+
+%Formatação Autores
+\newcommand{\autores}[1]{
+  \helvet{\fontsize{11}{13}\selectfont\textbf{\textit{#1}}}
+}
+\newcommand{\orientador}[1]{
+  \helvet{\fontsize{11}{13}\selectfont\textbf{\textit{#1}}}
+}
+\newcommand{\filiacao}[1]{
+  \helvet{\fontsize{10}{12}\selectfont{\textit{#1}}}
+}
+\newcommand{\email}[1]{
+  \helvet{\fontsize{10}{12}\selectfont{\textit{#1}}}
+}
+\newcommand{\resumo}[1]{%
+\vspace{15pt}
+  \noindent
+  {\helvet{\fontsize{12}{20}\selectfont\textbf{\textcolor{azulFEI}{Resumo:}}}} %
+  \justifying #1\par\smallskip %
+  \par
+}
+
+\newcommand{\keyword}[1]{
+  \noindent\helvet{\fontsize{12}{20}\selectfont\textbf{\textcolor{azulFEI}{Palavras-chave:}}} #1  \par\vspace{12pt}
+}
+
+\renewcommand{\thetable}{\Roman{table}}
+
+
+% Define a cor azul específica (exemplo: azul FEI)
+\definecolor{azulFEI}{HTML}{0070C0} % substitua pelo código que quiser
+
+%Formatação Cabeçalho e rodapé
+\setlength{\headsep}{1cm}
+\newcommand{\helvet}[1]{{\sffamily\selectfont #1}}
+\pagestyle{fancy}
+\fancyhead{} % limpa cabeçalho
+\renewcommand{\headrulewidth}{0.3pt} % ← ATIVA a linha (espessura ajustável)
+\setlength\headheight{1.2cm}
+\lhead{\includegraphics[width=4.97cm, height=1cm]{paper_resumido/logoinova.png}}
+\newcommand{\semester}{2º semestre/2026}
+\rhead{\helvet{\semester}}
+
+\fancyfoot{} % limpa rodapé
+\lfoot{
+  \sffamily\fontsize{8}{10}\selectfont
+  Anais dos Trabalhos de Conclusão de Curso do Centro Universitário FEI, São Bernardo do Campo – SP\\
+  \vspace{-4pt}\rule{\textwidth}{1pt} % ← linha abaixo do texto do rodapé
+}
+\rfoot{\sffamily\fontsize{8}{10}\selectfont \thepage}
+
+%-------------------------------- FIM ESTILOS ---------------------------------------------------%
+
+
+
+%Adicionar a bibliografia
+\addbibresource{referencias.bib}
+
+
+% Formatação específica do artigo completo
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.75}
 
-% -------------------------------------------------
-% DIAGRAMAS
-% -------------------------------------------------
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
-
-% -------------------------------------------------
-% BIBLIOGRAFIA
-% -------------------------------------------------
-
-\usepackage[
-    backend=biber,
-    style=ieee,
-    sorting=nty,
-    language=portuguese
-]{biblatex}
-
-\addbibresource{referencias.bib}
-
-% -------------------------------------------------
-% CORES
-% -------------------------------------------------
-\definecolor{grayFEI}{HTML}{7F7F7F}
-\definecolor{azulFEI}{HTML}{0070C0}
-
-% -------------------------------------------------
-% AMBIENTE DE EXEMPLO
-% -------------------------------------------------
 \newtcolorbox{exemplo}{
   enhanced jigsaw,
   breakable,
@@ -100,728 +146,380 @@
   before skip=5pt,
   after skip=5pt,
   before upper={%
-    {\fontfamily{phv}\selectfont\small\bfseries\color{azulFEI}Exemplo}%
+    {\sffamily\selectfont\small\bfseries\color{azulFEI}Exemplo}%
     \par\vspace{3pt}\normalfont\normalsize\normalcolor
   },
 }
 
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\normalsize}
+  {}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
 \setlist[itemize]{leftmargin=1.2em,labelsep=0.4em}
 
-% Label para saída do LLM dentro de exemplos
-\newcommand{\saidaLLM}{%
-  \smallskip\noindent\textit{Saída esperada do modelo:}\smallskip\par
-}
-
-% -------------------------------------------------
-% CONFIGURAÇÃO DO PACOTE LISTINGS PARA JSON
-% -------------------------------------------------
-\lstdefinelanguage{json}{
-    basicstyle=\normalfont\ttfamily\footnotesize,
-    showstringspaces=false,
-    breaklines=true,
-    stringstyle=\color{azulFEI},
-    commentstyle=\color{grayFEI},
-    keywordstyle=\bfseries
-}
-
-% -------------------------------------------------
-% ESTILO DE PARÁGRAFOS
-% -------------------------------------------------
-\setlength{\parindent}{2em}
-\setlength{\columnsep}{20pt}
-
-% -------------------------------------------------
-% LEGENDAS
-% -------------------------------------------------
-\captionsetup[figure]{
-  labelfont={color=azulFEI,bf,small,sf},
-  textfont={small,sf},
-  font=footnotesize,
-  labelsep=period,
-  name=Figura,
-  justification=raggedright,
-  singlelinecheck=false
-}
-
-\captionsetup[table]{
-  labelfont={color=azulFEI,bf,small,sf},
-  textfont={small,sf},
-  font=footnotesize,
-  labelsep=period,
-  name=Tabela,
-  justification=raggedright,
-  singlelinecheck=false
-}
-
-% -------------------------------------------------
-% SEÇÕES E SUBSEÇÕES
-% -------------------------------------------------
-\titleformat{\section}
-  {\color{azulFEI}\normalfont\fontfamily{phv}\selectfont\bfseries\fontsize{11}{13}\selectfont}
-  {\thesection.}{0.2em}{}
-\renewcommand{\thesection}{\Roman{section}}
-\titlespacing*{\section}{0pt}{10pt}{4pt}
-
-\titleformat{\subsection}
-  {\color{grayFEI}\normalfont\fontfamily{phv}\selectfont\itshape\fontsize{10}{12}\selectfont}
-  {\thesubsection.}{0.2em}{}
-\renewcommand{\thesubsection}{\Alph{subsection}}
-\titlespacing*{\subsection}{0pt}{6pt}{3pt}
-
-% -------------------------------------------------
-% COMANDOS DO TEMPLATE
-% -------------------------------------------------
-\newcommand{\helvetfont}[1]{{\fontfamily{phv}\selectfont #1}}
-
-\newcommand{\inovatitle}[1]{%
-  \noindent{\fontsize{18}{20}\selectfont\helvetfont{\textbf{\textcolor{azulFEI}{#1}}}}\par\vspace{25pt}
-}
-
-\newcommand{\autores}[1]{%
-  \helvetfont{\fontsize{11}{20}\selectfont\textbf{\textit{#1}}}\par
-}
-
-\newcommand{\orientador}[1]{%
-  \helvetfont{\fontsize{11}{20}\selectfont\textbf{\textit{#1}}}\par
-}
-
-\newcommand{\filiacao}[1]{%
-  \helvetfont{\fontsize{10}{20}\selectfont\textit{#1}}\par
-}
-
-\newcommand{\email}[1]{%
-  \helvetfont{\fontsize{10}{20}\selectfont\textit{#1}}\par
-}
-
-\newcommand{\resumo}[1]{%
-  \vspace{15pt}
-  \noindent
-  {\helvetfont{\fontsize{12}{20}\selectfont\textbf{\textcolor{azulFEI}{Resumo:}}}}\quad
-  \justifying #1\par
-  \vspace{6pt}
-}
-
-\newcommand{\keyword}[1]{%
-  \noindent
-  \helvetfont{\fontsize{12}{20}\selectfont\textbf{\textcolor{azulFEI}{Palavras-chaves:}}} #1
-  \vspace{25pt}\par
-}
-
-\renewcommand{\thetable}{\Roman{table}}
-
-% -------------------------------------------------
-% CABEÇALHO E RODAPÉ
-% -------------------------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.3pt}
-\setlength{\headsep}{1cm}
-\setlength{\headheight}{1.2cm}
-
-\IfFileExists{logoinova.png}
-  {\lhead{\includegraphics[width=4.97cm,height=1cm]{logoinova.png}}}
-  {\lhead{\helvetfont{INOVA FEI}}}
-
-\rhead{\helvetfont{1\textsuperscript{o} semestre/2026}}
-
-\lfoot{%
-  \fontfamily{phv}\fontsize{8}{10}\selectfont
-  Anais dos Trabalhos de Conclusão de Curso do Centro Universitário FEI, São Bernardo do Campo – SP\\
-  \vspace{-4pt}\rule{\textwidth}{1pt}
-}
-
-\rfoot{\fontfamily{phv}\fontsize{8}{10}\selectfont \thepage}
-
-% -------------------------------------------------
-% ESTILOS TIKZ
-% -------------------------------------------------
-\tikzset{
-  block/.style={
-    rectangle, draw=black, rounded corners, align=center,
-    minimum width=3.3cm, minimum height=0.95cm, fill=white
-  },
-  smallblock/.style={
-    rectangle, draw=black, rounded corners, align=center,
-    minimum width=2.7cm, minimum height=0.85cm, fill=white
-  },
-  wideblock/.style={
-    rectangle, draw=black, rounded corners, align=center,
-    minimum width=4.2cm, minimum height=0.95cm, fill=white
-  },
-  arrow/.style={-{Latex[length=3mm]}, thick}
-}
-
-\newcommand{\figlocal}[3]{%
-  \par\medskip
-  \noindent\begin{minipage}{\columnwidth}
-    \centering
-    #1
-    \captionof{figure}{#2}
-    \label{#3}
-  \end{minipage}
-  \par\medskip
-}
-% -------------------------------------------------
-% DOCUMENTO
-% -------------------------------------------------
 \begin{document}
-
+\setlength{\columnsep}{20pt}
+\raggedbottom
 \twocolumn[
 \begin{@twocolumnfalse}
-
 \raggedright
+\inovatitle{Um \textit{Harness} de IA para Resolução de Perguntas em Linguagem Natural: Adaptando o \textit{Ralph Wiggum Loop} Além do Desenvolvimento de Software}
 
-\inovatitle{Um Harness de IA para Resolução de Perguntas em Linguagem Natural: Adaptando o Ralph Wiggum Loop Além do Desenvolvimento de Software}
+\autores{Hugo Emílio Nomura, Pedro Henrique Correia de Oliveira,\\
+Pedro Henrique Satoru Lima Takahashi, Vitor Monteiro Vianna}\par
+\filiacao{Ciência da Computação -- Centro Universitário FEI, \textit{campus} São Bernardo do Campo}\par
+\email{unifhnomura@fei.edu.br, unifpoliveira@fei.edu.br, unifptakahashi@fei.edu.br, unievvianna@fei.edu.br}\par\smallskip
+\orientador{Orientador: Charles Henrique Porto Ferreira}\par
+\filiacao{Departamento de Ciência da Computação, Centro Universitário FEI}\par
+\email{cferreira@fei.edu.br}\par
 
-\autores{Hugo Emílio Nomura, Pedro Henrique Correia de Oliveira, Pedro Henrique Satoru Lima Takahashi, Vitor Monteiro Vianna}
 
-\filiacao{Ciência da Computação -- Centro Universitário FEI, campus São Paulo}
+\resumo{Os \textit{Large Language Models} (LLMs), embora sejam em essência geradores probabilísticos de \textit{tokens}, alcançam ganhos expressivos de desempenho quando o processo de inferência é estruturado por \textit{harnesses} que incorporam planejamento, decomposição de tarefas e ciclos iterativos de verificação. Entretanto, arquiteturas que preservam o histórico completo de execução em uma única janela de contexto introduzem degradação progressiva da qualidade das respostas conforme o volume textual acumulado cresce, fenômeno denominado \textit{context rot}, que compromete a confiabilidade dos resultados em execuções longas.
 
-\email{unifhnomura@fei.edu.br, unifpoliveira@fei.edu.br, unifptakahashi@fei.edu.br, unievvianna@fei.edu.br}
+Este trabalho propõe, implementa e avalia empiricamente uma adaptação do \textit{Ralph Wiggum Loop}, paradigma de orquestração originalmente concebido para engenharia de software buscando mitigar o \textit{context rot} por meio de decomposição atômica, validação iterativa e reinicialização de contexto (\textit{Fresh Context}), para um fluxo generalista de resolução de perguntas em linguagem natural. A arquitetura resultante estrutura-se em três macrofases. O Planejamento (A) inclui definição de critérios gerais (A.1), decomposição em plano candidato com dependências lógicas explícitas (A.2), validação semântica do plano por rubrica fixa de sete princípios (A.3) e extração prévia de dados literais do enunciado (A.4). A Execução em Loop (B) emprega isolamento rigoroso de janela por invocação de etapa, critério fixo de validade técnica obrigatória, registro de resultados aprovados com suporte a revisões auditáveis, memória de aprendizados pontuais com procedência rastreável e escalonamento dinâmico de temperatura em retentativas. A Criação da Resposta Final (C) combina verificação global de suficiência e consistência (C.1), planejamento adicional com possibilidade de revisão corretiva de resultados prévios (C.2) e síntese fiel sobre registro consolidado imutável (C.3). A avaliação experimental comparou, de forma pareada, a inferência direta generativa (\textit{zero-shot}) e a inferência orquestrada pelo \textit{harness} com o DeepSeek-V4-Flash-0731, com raciocínio nativo desativado e temperatura base $0{,}0$, em questões de Vestibulares brasileiros, MMLU e GPQA Diamond. A acurácia foi aferida pela correspondência entre a alternativa selecionada e o gabarito oficial.}
 
-\orientador{Orientador: Charles Henrique Porto Ferreira}
-
-\filiacao{Departamento de Ciência da Computação, Centro Universitário FEI}
-
-\email{cferreira@fei.edu.br}
-
-\resumo{Os \textit{Large Language Models} (LLMs), embora sejam em essência geradores probabilísticos de texto, alcançam ganhos expressivos de desempenho quando o processo de inferência é estruturado por \textit{harnesses} que incorporam planejamento, decomposição de tarefas e ciclos iterativos de refinamento. Entretanto, arquiteturas que preservam o histórico completo de execução em uma única janela de contexto introduzem degradação progressiva da qualidade das respostas conforme o contexto cresce, fenômeno denominado \textit{context rot}, que compromete a confiabilidade dos resultados em execuções longas.
-
-Este trabalho propõe a adaptação do \textit{Ralph Wiggum Loop}, paradigma de orquestração originalmente concebido para fluxos focados em desenvolvimento e engenharia de software e que traz soluções para mitigar problemas de \textit{context rot}, para um fluxo de resolução generalista, focado em responder perguntas em linguagem natural. A hipótese é que essa estrutura melhora a qualidade das respostas em relação à inferência singular, e essa hipótese é avaliada por meio da criação de \textit{benchmarks} estabelecidos usando os \textit{datasets} MMLU e GPQA, comparando chamadas diretas ao modelo com execuções mediadas pelo \textit{harness} proposto, utilizando modelos da família Llama~3.1 com diferentes quantidades de parâmetros. A acurácia, medida pela correspondência entre a alternativa selecionada pelo sistema e o gabarito oficial, é adotada como métrica principal.}
-
-\keyword{\textit{Large Language Models} (LLMs). Ralph Wiggum Loop. Sistemas Compostos de IA. Engenharia de Prompt. Decaimento de Contexto (\textit{context rot}).}
+\keyword{\textit{Large Language Models} (LLMs). \textit{Ralph Wiggum Loop}. Sistemas Compostos de IA. Orquestração de Inferência. Decaimento de Contexto (\textit{context rot}). Avaliação em \textit{Benchmarks}.}
 
 \end{@twocolumnfalse}
 ]
 
-% =================================================
 \section{Introdução}
-% =================================================
+\label{sec:introducao}
 
-Os \textit{Large Language Models} (LLMs) consolidaram-se como o núcleo de uma nova geração de sistemas capazes de executar tarefas complexas de processamento de linguagem natural, incluindo geração de texto, resolução de problemas, planejamento intermediário e suporte à tomada de decisão. Apesar dessas capacidades, os modelos que servem como base para esses sistemas continuam sendo, em essência, geradores probabilísticos de \textit{tokens}, operando a partir de uma entrada de texto e retornando como saída outro texto, como discutem Brown et al.~\cite{brown2020language} e Zhao et al.~\cite{zhao2023survey}. Nesse contexto, parte significativa da evolução recente dos sistemas baseados em LLMs passou a ocorrer não apenas nos próprios modelos, mas também nas estruturas responsáveis por organizar sua utilização prática. Trabalhos recentes, como os de Lee et al.~\cite{lee2026metaharness}, afirmam que \textit{``The performance of large language model (LLM) systems depends not only on model weights, but also on their harness: the code that determines what information to store, retrieve, and present to the model''}, evidenciando o papel dos chamados \textit{harnesses} na ampliação das capacidades desses sistemas. Ferramentas modernas, como o ChatGPT, incorporam tais mecanismos para adicionar camadas de coordenação, decomposição de tarefas, validação intermediária e orquestração de múltiplas inferências, permitindo que o modelo execute fluxos significativamente mais sofisticados do que uma única chamada linear de entrada e saída, como mostram Zaharia et al.~\cite{zaharia2024compound} e Wang et al.~\cite{wang2025beyond}.
+Os \textit{Large Language Models} (LLMs) consolidaram-se como o núcleo de uma geração de sistemas capazes de executar tarefas complexas de processamento de linguagem natural, incluindo geração de texto, resolução de problemas, planejamento intermediário e suporte à tomada de decisão. Apesar dessas capacidades, os modelos continuam operando fundamentalmente como geradores probabilísticos de \textit{tokens}, produzindo texto condicionado a uma sequência de entrada, conforme discutido por \textcite{brown2020language} e sintetizado por \textcite{zhao2023survey}. Nesse cenário, parte significativa dos avanços recentes em confiabilidade e capacidade resolutiva passou a ocorrer não apenas nos próprios modelos com o escalonamento de parâmetros e dados de treinamento, mas na engenharia das camadas de software responsáveis por estruturar a utilização prática desses modelos. Trabalhos recentes, como o de \textcite{lee2026metaharness}, atribuem o desempenho desses sistemas também ao \textit{harness}, que define quais informações armazenar, recuperar e apresentar ao modelo. Sistemas compostos podem incorporar tais mecanismos para adicionar camadas de coordenação, decomposição de tarefas, validação intermediária e orquestração de múltiplas inferências, permitindo que o modelo execute fluxos significativamente mais sofisticados do que uma única chamada linear de entrada e saída, conforme discutido na literatura de sistemas compostos de IA (\textit{Compound AI Systems}) por \textcite{zaharia2024compound} e \textcite{wang2025beyond}.
 
-Abordagens baseadas em uma única chamada ao modelo, nas quais toda a resposta é produzida em uma única etapa de inferência, apresentam limitações importantes em tarefas que exigem raciocínio complexo, múltiplas etapas de decisão ou validações intermediárias. Como resposta a esse problema, diferentes linhas de pesquisa passaram a explorar fluxos estruturados de \textit{thinking}, nos quais o processo de inferência é explicitamente decomposto em etapas sucessivas de raciocínio, planejamento, execução e refinamento. Wei et al.~\cite{wei2022chain}, ao proporem o \textit{Chain-of-Thought}, Yao et al.~\cite{yao2023tree}, com o \textit{Tree of Thoughts}, e Zhou et al.~\cite{zhou2022least}, com a técnica de \textit{Least-to-Most}, demonstram que a decomposição explícita do raciocínio favorece significativamente a resolução de tarefas complexas. De maneira semelhante, Yao et al.~\cite{yao2022react} propõem o \textit{ReAct} ao combinar raciocínio e ações iterativas, enquanto Shinn et al.~\cite{shinn2023reflexion} com \textit{Reflexion}, Chen et al.~\cite{chen2023selfdebug} com \textit{Self-Debugging} e Madaan et al.~\cite{madaan2023selfrefine} com \textit{Self-Refine} exploram ciclos sucessivos de avaliação, crítica e refinamento da própria resposta gerada. Em conjunto, esses trabalhos indicam que ganhos de desempenho não dependem exclusivamente do tamanho do modelo ou da quantidade de \textit{tokens} gerados, mas também da maneira como o processo de inferência é estruturado, coordenado e validado ao longo da execução.
+Abordagens baseadas em uma única chamada ao modelo, nas quais toda a resposta é produzida de forma linear em uma única etapa de inferência, apresentam limitações importantes em tarefas que exigem raciocínio complexo, múltiplas etapas de decisão, verificação de premissas, eliminação controlada de hipóteses ou integração de restrições simultâneas. Como resposta, diversas linhas de pesquisa passaram a explorar fluxos estruturados de \textit{thinking}, nos quais o processo de inferência é explicitamente decomposto em etapas sucessivas de raciocínio, planejamento, execução e refinamento. \textcite{wei2022chain} apresentam o \textit{Chain-of-Thought} (CoT), cuja formulação \textit{zero-shot} é proposta por \textcite{kojima2022large}. Outras abordagens incluem \textit{Tree of Thoughts} (ToT), de \textcite{yao2023tree}, \textit{Least-to-Most}, de \textcite{zhou2022least}, \textit{Decomposed Prompting}, de \textcite{khot2022decomposed}, e \textit{Plan-and-Solve}, de \textcite{wang2023plan}. Esses trabalhos mostram como a decomposição explícita do raciocínio favorece a resolução de tarefas complexas. De maneira semelhante, \textcite{yao2022react} propõem o \textit{ReAct} ao combinar raciocínio e ações iterativas, enquanto \textcite{shinn2023reflexion} com \textit{Reflexion}, \textcite{chen2023selfdebug} com \textit{Self-Debugging} e \textcite{madaan2023selfrefine} com \textit{Self-Refine} exploram ciclos sucessivos de avaliação, crítica e refinamento da própria resposta gerada. Em conjunto, esses trabalhos indicam que ganhos de desempenho não dependem exclusivamente do tamanho do modelo ou da quantidade de \textit{tokens} gerados, mas também da maneira como o processo de inferência é estruturado, coordenado e validado ao longo da execução.
 
-Apesar dos ganhos observados nessas arquiteturas iterativas compostas por agentes, ciclos de reflexão ou \textit{pipelines} sucessivos, tais abordagens também introduzem novos desafios relacionados ao gerenciamento do contexto acumulado durante a inferência~\cite{liu2023lost, hong2025context}. Em muitos desses sistemas, o histórico completo de interações permanece armazenado na janela de contexto ao longo de toda a execução como mecanismo de preservação da continuidade do raciocínio. Embora essa estratégia favoreça rastreabilidade e coerência entre etapas intermediárias, ela também aumenta progressivamente a dificuldade de recuperação de informações relevantes conforme o contexto cresce. Liu et al.~\cite{liu2023lost}, por exemplo, demonstram que ocorre perda de desempenho em tarefas que exigem localizar informações relevantes em sequências extensas. Trabalhos recentes também passaram a discutir fenômenos associados à degradação progressiva do contexto em execuções longas, incluindo compressão implícita de informações, perda de relevância contextual e aumento de inconsistências ao longo da inferência. Esses efeitos vêm sendo frequentemente associados, ao conceito de \textit{context rot}, termo utilizado por Hong et al.~\cite{hong2025context} para descrever a degradação gradual da qualidade das respostas conforme o volume de contexto acumulado aumenta.
+Apesar dos ganhos observados nessas arquiteturas iterativas compostas por agentes, ciclos de reflexão ou \textit{pipelines} sucessivos, tais abordagens também introduzem desafios relacionados ao gerenciamento do contexto acumulado durante a inferência, conforme mostram \textcite{hong2025context} e \textcite{liu2023lost}. Em muitos desses sistemas, o histórico completo de interações permanece armazenado na janela de contexto ao longo de toda a execução como mecanismo de preservação da continuidade do raciocínio. Embora essa estratégia favoreça rastreabilidade e coerência entre etapas intermediárias, ela também aumenta progressivamente a dificuldade de recuperação de informações relevantes conforme o contexto cresce. \textcite{liu2023lost}, por exemplo, demonstram que ocorre perda de desempenho em tarefas que exigem localizar informações relevantes em sequências extensas. Trabalhos recentes também passaram a discutir fenômenos associados à degradação progressiva do contexto em execuções longas, incluindo compressão implícita de informações, perda de relevância contextual e aumento de inconsistências ao longo da inferência. Esses efeitos vêm sendo frequentemente associados ao conceito de \textit{context rot}, termo utilizado por \textcite{hong2025context} para descrever a degradação gradual da qualidade das respostas conforme o volume de contexto acumulado aumenta.
 
-Além do avanço acadêmico dessas abordagens, a indústria de engenharia de software também passou a investir intensamente em arquiteturas de \textit{deep thinking} e em \textit{harnesses} especializados para ampliar a capacidade operacional de LLMs em tarefas complexas de desenvolvimento. Ferramentas recentes, como Claude Code, GPT Codex, OpenCLI e Devin, exemplificam essa tendência ao combinar planejamento, decomposição de tarefas, validação iterativa e execução coordenada de múltiplas inferências. Nesse contexto, uma das abordagens que ganhou notoriedade foi o \textit{Ralph Wiggum Loop}, desenvolvido por Geoffrey Huntley~\cite{ghuntley2025ralph} no contexto de engenharia de software. Em sua formulação original, entretanto, o modelo não foi concebido para cenários generalistas, mas especificamente para fluxos de desenvolvimento baseados em conceitos próprios da engenharia de software, como definição de funcionalidades, requisitos, critérios de aceite e integração com sistemas de versionamento, como o Git. Ainda assim, sua estrutura apresenta dois princípios centrais relevantes para os problemas discutidos na literatura de LLMs: \textbf{(i)} a decomposição do processo em tarefas independentes, reduzindo a necessidade de reaproveitamento contínuo do contexto entre etapas e, portanto, mitigando o \textit{context rot}, e \textbf{(ii)} a execução iterativa de cada tarefa até que critérios mínimos de qualidade sejam satisfatoriamente atingidos.
+Além do avanço acadêmico dessas abordagens, a indústria de engenharia de software também passou a investir intensamente em arquiteturas de \textit{deep thinking} e em \textit{harnesses} especializados para ampliar a capacidade operacional de LLMs em tarefas complexas de desenvolvimento. Nesse contexto, uma das abordagens que ganhou notoriedade foi o \textit{Ralph Wiggum Loop}, desenvolvido por \textcite{ghuntley2025ralph} no contexto de engenharia de software. Em sua formulação original, entretanto, o modelo não foi concebido para cenários generalistas, mas especificamente para fluxos de desenvolvimento baseados em conceitos próprios da engenharia de software, como definição de funcionalidades, requisitos, critérios de aceite e integração com sistemas de versionamento, como o Git. Ainda assim, sua estrutura apresenta dois princípios centrais relevantes para os problemas discutidos na literatura de LLMs: (i) a decomposição do processo em tarefas independentes, reduzindo a necessidade de reaproveitamento contínuo do contexto entre etapas e, portanto, mitigando o \textit{context rot}, e (ii) a execução iterativa de cada tarefa até que critérios mínimos de qualidade sejam satisfatoriamente atingidos.
 
-Este trabalho parte de três premissas consolidadas na literatura: que abordagens de \textit{thinking} podem melhorar a qualidade das respostas de LLMs em cenários específicos, como os de tarefas complexas~\cite{wei2022chain, yao2023tree}; que tais abordagens introduzem problemas associados ao crescimento excessivo do contexto acumulado, fenômeno descrito como \textit{context rot}~\cite{hong2025context}; e que Huntley~\cite{ghuntley2025ralph}, ao conceber o \textit{Ralph Wiggum Loop} para fluxos de engenharia de software, oferece princípios estruturais capazes de mitigar o problema de \textit{context rot} por meio de decomposição de tarefas e isolamento contextual entre etapas. A partir dessas premissas, propõe-se a adaptação do \textit{Ralph Wiggum Loop} para um contexto generalista de resolução de tarefas em linguagem natural a partir de um \textit{prompt} de entrada fornecido pelo usuário. Diferentemente da proposta original, centrada em desenvolvimento de software, definições de funcionalidades, critérios de aceite baseados em requisitos funcionais e integração com ferramentas de versionamento (como Git), a adaptação proposta investiga se, ao adaptar a estrutura do \textit{Ralph Wiggum Loop} a um fluxo completo de \textit{thinking} aplicável à resolução de perguntas gerais e à exploração de problemas diversos e de diferentes complexidades, também haverá melhora na qualidade dessas respostas quando comparadas a uma única etapa de inferência.
+Este trabalho parte de três premissas. A primeira é que a estruturação iterativa de \textit{thinking} pode elevar a qualidade das respostas em problemas analíticos complexos, conforme indicam \textcite{wei2022chain}, \textcite{yao2023tree} e \textcite{wang2025beyond}. A segunda é que o crescimento do contexto em tais abordagens pode degradar a qualidade das respostas, como discutem \textcite{liu2023lost} e \textcite{hong2025context}. A terceira é que os princípios do \textit{Ralph Wiggum Loop}, concebido por \textcite{ghuntley2025ralph} para a engenharia de software, podem mitigar o \textit{context rot} por meio da decomposição de tarefas e do isolamento de contexto entre etapas. A partir dessas premissas, propõe-se e avalia-se a adaptação do \textit{Ralph Wiggum Loop} para um contexto generalista de resolução de tarefas em linguagem natural a partir de um \textit{prompt} de entrada fornecido pelo usuário. Diferentemente da proposta original, centrada em desenvolvimento de software, definições de funcionalidades, critérios de aceite baseados em requisitos funcionais e integração com ferramentas de versionamento (como Git), a adaptação proposta investiga se, ao adaptar a estrutura do \textit{Ralph Wiggum Loop} a um fluxo completo de \textit{thinking} aplicável à resolução de perguntas gerais e à exploração de problemas diversos e de diferentes complexidades, também haverá melhora na qualidade dessas respostas quando comparadas a uma única etapa de inferência.
 
-Para avaliar essa hipótese de maneira objetiva, reproduzível e quantitativa, o trabalho compara diretamente duas estratégias de inferência: (i) uma chamada tradicional a um modelo de LLM, na qual toda a resposta é produzida em uma única etapa de inferência; e (ii) uma execução mediada pelo \textit{harness} proposto, que adapta o \textit{Ralph Wiggum Loop} para cenários generalistas. O objetivo experimental é medir em que magnitude a aplicação desse fluxo estruturado de \textit{thinking} melhora a qualidade das respostas em relação à inferência singular tradicional. Para permitir essa quantificação, os experimentos utilizam \textit{benchmarks} compostos por questões e respostas para mensurar ganhos em arquiteturas de raciocínio e orquestração de LLMs, abordagem descrita em trabalhos como o de Yao et al.~\cite{yao2022react}, que propõe o \textit{ReAct}, e o de Wang et al.~\cite{wang2025beyond}. Os experimentos são conduzidos com diferentes modelos da família Llama 3.1, com diferentes quantidades de parâmetros utilizados na execução do modelo, representando distintos níveis de complexidade computacional, e avaliados por meio dos \textit{datasets} MMLU~\cite{hendrycks2021measuring} e GPQA~\cite{rein2023gpqa}, sendo a acurácia, medida pela quantidade de acertos entre a alternativa selecionada pelo sistema de LLM e o gabarito oficial.
-% \FloatBarrier
-% =================================================
-\section{Referencial Bibliografico}
-% =================================================
+A hipótese central é que a orquestração pelo \textit{harness} melhora a qualidade das respostas em comparação à inferência direta. A avaliação investiga também como essa comparação varia com a complexidade, o domínio, o custo computacional e a confiabilidade operacional. O protocolo compara, de forma pareada, a inferência direta generativa (\textit{zero-shot}) e a inferência orquestrada com o DeepSeek-V4-Flash-0731, da \textcite{deepseek2026v4flash0731}, com raciocínio nativo desativado e temperatura base $0{,}0$. Foram selecionadas questões de Vestibulares brasileiros, do MMLU, de \textcite{hendrycks2021measuring}, e do GPQA Diamond, de \textcite{rein2023gpqa}.
 
-Esta seção apresenta os conceitos fundamentais necessários para a compreensão do trabalho proposto. São definidos os termos técnicos centrais utilizados ao longo do texto, descritas as principais estratégias de raciocínio e refinamento aplicadas a modelos de linguagem, e introduzido o paradigma de orquestração adotado neste trabalho.
+A principal contribuição é a implementação de um \textit{harness} generalista com planejamento validado em quatro etapas, isolamento de contexto por invocação, verificação obrigatória de validade técnica, registro de resultados com revisões auditáveis, memória de aprendizados com procedência explícita e recuperação de saídas estruturadas sob uma política de encerramento seguro (\textit{fail-closed}).
 
-Os \textit{Large Language Models} (LLMs)~\cite{brown2020language} são amplamente consolidados como geradores probabilísticos de \textit{tokens} baseados na arquitetura \textit{Transformer}~\cite{vaswani2017attention}. Um detalhamento teórico e histórico aprofundado sobre o funcionamento desses modelos de linguagem pode ser encontrado no levantamento conduzido por Zhao et al.~\cite{zhao2023survey}, constituindo a base sobre a qual este trabalho é desenvolvido.
+\section{Referencial Bibliográfico}
+\label{sec:referencial}
 
-\subsection{Harness e Estratégias de Raciocínio e Refinamento}
+Esta seção apresenta os fundamentos conceituais necessários para a compreensão da arquitetura proposta e da análise empírica conduzida. São definidos os conceitos centrais relativos a \textit{harnesses} e sistemas compostos de IA, descritas as principais estratégias de raciocínio, decomposição, validação e refinamento aplicadas a modelos de linguagem, discutido o fenômeno de degradação de contexto e introduzido o paradigma original do \textit{Ralph Wiggum Loop}.
 
-A evolução recente na aplicação de LLMs migrou de chamadas diretas e lineares para o uso de estruturas de orquestração mais robustas. Na prática, essa organização é viabilizada por meio de um \textit{harness}, entendido como a camada lógica que envolve o modelo de linguagem e define como ele recebe instruções, executa etapas intermediárias e produz a resposta final. Em outras palavras, o \textit{harness} funciona como a infraestrutura de coordenação entre o \textit{prompt} inicial e a saída do modelo, podendo incluir planejamento, decomposição, validação e composição de resultados~\cite{zaharia2024compound}. Essa perspectiva se relaciona diretamente à noção de \textit{Sistemas Compostos de IA}, apresentada por Zaharia et al.~\cite{zaharia2024compound}, segundo a qual tarefas complexas são resolvidas por múltiplos componentes especializados que interagem entre si, em vez de dependerem apenas do aumento de escala do modelo base.
+Os \textit{Large Language Models} (LLMs), discutidos por \textcite{brown2020language}, consolidaram-se como modelos probabilísticos autorregressivos baseados na arquitetura \textit{Transformer}, de \textcite{vaswani2017attention}, treinados em larga escala para predição de \textit{tokens} e posteriormente alinhados para seguimento de instruções. Um detalhamento teórico e histórico aprofundado sobre o funcionamento desses modelos de linguagem pode ser encontrado no levantamento conduzido por \textcite{zhao2023survey}, constituindo a base sobre a qual este trabalho é desenvolvido.
 
-No campo do raciocínio, a literatura mostra que a qualidade da inferência pode melhor quando o processo é explicitado em etapas. O \textit{Chain-of-Thought}, proposto por Wei et al.~\cite{wei2022chain}, demonstrou que induzir o modelo a expor passos intermediários de raciocínio aumenta o desempenho em tarefas complexas. A partir dessa ideia, o \textit{ReAct}, proposto por Yao et al.~\cite{yao2022react}, combinou raciocínio e ação ao permitir que o modelo intercale deliberação interna com o uso de ferramentas externas, o que amplia a capacidade de verificar hipóteses e reduzir erros durante a execução.
+\subsection{\textit{Harnesses}, Sistemas Compostos e Estratégias de Raciocínio e Refinamento}
 
-A decomposição de tarefas também é central para melhorar a robustez do processo. Abordagens como o \textit{Plan-and-Solve}, de Wang et al.~\cite{wang2023plan}, reforçam a separação entre planejamento e execução, dividindo problemas maiores em subtarefas menores antes da resolução. Em conjunto, essas estratégias mostram que decompor o problema e estruturar a execução em fases reduz a omissão de passos relevantes e melhora a consistência da resposta.
+A evolução recente na engenharia de aplicações com LLMs migrou de chamadas únicas e lineares para arquiteturas de orquestração estruturadas. Nesse contexto, denomina-se \textit{harness} a camada de software que envolve o modelo de linguagem e governa o ciclo de inferência --- controlando quais informações são armazenadas, recuperadas, formatadas e apresentadas em cada chamada, bem como a validação e a composição das saídas, conforme descrevem \textcite{lee2026metaharness}, \textcite{xu2026lifeharness} e \textcite{lou2026autoharness}. Essa perspectiva relaciona-se diretamente ao conceito de Sistemas Compostos de IA (\textit{Compound AI Systems}), apresentado por \textcite{zaharia2024compound}, segundo o qual tarefas complexas são resolvidas pela coordenação entre múltiplos componentes especializados (planejadores, verificadores, gerenciadores de estado e controladores de fluxo), e não exclusivamente do aumento paramétrico do modelo base. \textcite{wang2025beyond}, \textcite{chen2025tumix} e \textcite{liu2025contentformat} reforçam que o design da interface e do \textit{harness} afeta a confiabilidade de agentes e a relação entre desempenho e custo de inferência.
 
-Por fim, o refinamento iterativo fecha esse ciclo ao introduzir revisão sucessiva das saídas. O método \textit{Self-Refine}, proposto por Madaan et al.~\cite{madaan2023selfrefine}, demonstra que o próprio modelo pode gerar \textit{feedback} crítico sobre sua resposta, revisá-la e produzir uma versão aprimorada em iterações sucessivas. Essa lógica de autocrítica e melhoria contínua complementa o raciocínio em cadeia e a decomposição, formando a base conceitual adotada neste trabalho para organizar inferência, validação e refinamento de respostas.
+No campo do raciocínio explícito, \textcite{wei2022chain} demonstraram com \textit{Chain-of-Thought} (CoT) que induzir a composição de passos intermediários amplia expressivamente a acurácia em problemas complexos. \textcite{kojima2022large} estenderam esse resultado ao regime \textit{zero-shot}, evidenciando que instruções simples como \textit{``Let's think step by step''} já são suficientes para elicitar cadeias de raciocínio sem exemplos demonstrativos, propriedade relevante na interpretação de \textit{baselines} generativos. Adicionalmente, \textcite{wang2023selfconsistency} introduziram a \textit{Self-Consistency}, mostrando que amostrar múltiplas trajetórias independentes de raciocínio e agregar as respostas por votação majoritária melhora substancialmente a robustez sob maior orçamento de computação em tempo de teste (\textit{test-time compute}). Em cenários multilíngues, \textcite{shi2023multilingualcot} observaram que a condução do raciocínio intermediário em inglês frequentemente beneficia o desempenho mesmo quando a questão original e a resposta esperada estão em outros idiomas, motivando o uso de \textit{prompts} internos em inglês em arquiteturas generalistas.
 
-\subsection{Degradação de Contexto}
+A decomposição explícita de problemas constitui um segundo pilar dessa literatura. Abordagens como \textit{Least-to-Most}, de \textcite{zhou2022least}, \textit{Decomposed Prompting}, de \textcite{khot2022decomposed}, \textit{Plan-and-Solve}, de \textcite{wang2023plan}, e \textit{Tree of Thoughts}, de \textcite{yao2023tree}, separam o planejamento da execução, dividindo problemas complexos em subproblemas menores ou explorando ramificações deliberativas antes de consolidar a solução. Ao reduzir a carga cognitiva por etapa, a decomposição tende a mitigar saltos algébricos e omissões de condições em problemas multi-etapas. Com o \textit{ReAct}, \textcite{yao2022react} intercalam raciocínio e ações iterativas para verificar hipóteses ao longo da execução.
 
+O terceiro pilar corresponde à validação e ao refinamento iterativo. Métodos como \textit{Self-Refine}, de \textcite{madaan2023selfrefine}, \textit{Reflexion}, de \textcite{shinn2023reflexion}, e \textit{Self-Debugging}, de \textcite{chen2023selfdebug}, utilizam o próprio modelo (ou um avaliador separado) para gerar orientações subsequentes a partir de uma saída preliminar a fim de orientar tentativas de correção nas próximas iterações. Essa dinâmica relaciona-se ao paradigma \textit{LLM-as-a-Judge}. \textcite{zheng2024judging} e \textcite{li2024llms_judges} investigam o potencial de modelos de linguagem como avaliadores e discutem limitações como o viés de verbosidade, a autoconfirmação e a dificuldade de detectar falhas técnicas sutis quando o mesmo modelo gera e avalia a resposta. \textcite{huang2024selfcorrect} mostram que identificar e corrigir erros de raciocínio sem feedback externo continua sendo um desafio.
 
-Embora as técnicas apresentadas nas subseções anteriores tenham demonstrado eficácia individual, muitas delas dependem do acúmulo contínuo de estado em uma única janela de contexto, o que pode agravar problemas de degradação à medida que o histórico cresce. Liu et al.~\cite{liu2023lost} demonstraram empiricamente que LLMs apresentam perda significativa de desempenho quando precisam recuperar informações relevantes posicionadas no meio de sequências longas, fenômeno descrito como ``perdidos no meio'' (\textit{lost in the middle}).
+\subsection{Degradação de Contexto (\textit{Context Rot})}
 
-Na prática, esse comportamento se manifesta de diversas formas: compressão implícita de informações, perda de relevância contextual, aumento de inconsistências e maior incidência de alucinações em execuções prolongadas~\cite{liu2023lost, zhao2023survey}. A literatura contemporânea frequentemente associa esse conjunto de efeitos ao conceito de \textit{context rot}, referindo-se à degradação progressiva da qualidade das respostas conforme o contexto acumula ruído, redundâncias e informações que competem pela atenção do modelo~\cite{liu2023lost}.
+Embora as técnicas apresentadas nas subseções anteriores tenham demonstrado eficácia individual, sua implementação convencional frequentemente acumula todo o histórico de mensagens (\textit{prompts}, tentativas reprovadas, críticas e deliberações intermediárias) em uma única janela de contexto. E, conforme demonstrado empiricamente por \textcite{liu2023lost}, LLMs exibem perda significativa na recuperação e no uso efetivo de informações localizadas na porção intermediária de entradas extensas, fenômeno conhecido como \textit{lost in the middle}.
+
+Na prática operacional, o crescimento descontrolado da janela de contexto manifesta-se por meio de perda seletiva de restrições iniciais, compressão implícita de detalhes numéricos ou unidades, aumento de inconsistências entre etapas e maior propensão a alucinações, conforme discutem \textcite{liu2023lost}, \textcite{zhao2023survey} e \textcite{ji2023survey}. \textcite{hong2025context} sistematizam esse conjunto de efeitos sob o conceito de \textit{context rot}, caracterizando a degradação progressiva da qualidade das respostas conforme aumenta o volume de \textit{tokens} de entrada e de ruído acumulado competindo pela atenção do modelo. Esse diagnóstico evidencia uma tensão central no projeto de \textit{harnesses} iterativos: preservar continuidade semântica entre subproblemas sem herdar o ruído cumulativo das tentativas anteriores.
 
 \begin{figure*}[tb]
   \centering
   \includegraphics[width=\textwidth]{diagrams/ralph_loop_original_png}
-  \caption{Ralph Wiggum Loop original.}
+  \caption{\textit{Ralph Wiggum Loop} original.}
   \label{fig:ralph_loop_original}
 \end{figure*}
 
-\subsection{O Ralph Wiggum Loop}
+\subsection{O \textit{Ralph Wiggum Loop}}
 
-Diante dos problemas de degradação de contexto, Huntley~\cite{ghuntley2025ralph} propôs o \textit{Ralph Wiggum Loop} na área de engenharia de software como um paradigma de orquestração que aborda diretamente essa limitação. O paradigma parte de um conjunto de requisitos fornecidos como entrada e os decompõe em histórias de usuário, conceito consolidado na disciplina de engenharia de software. Cada história é tratada de forma atômica: o modelo implementa uma solução, executa testes e verifica se os critérios de aceite foram satisfeitos; caso contrário, o ciclo se repete até que a história seja concluída com êxito. Ao término de cada história, seus resultados não são carregados diretamente para a execução seguinte, evitando o acúmulo progressivo de estado que caracteriza arquiteturas tradicionais de agentes.
+\textcite{ghuntley2025ralph} propôs o \textit{Ralph Wiggum Loop} para engenharia de software. A Figura~\ref{fig:ralph_loop_original} ilustra sua estrutura. O paradigma parte de um conjunto de requisitos de entrada e os decompõe em histórias de usuário, conceito consolidado na disciplina de engenharia de software. Cada história é tratada como uma unidade atômica: o sistema seleciona a próxima história disponível, o modelo implementa a solução e executa os testes e, em seguida, verifica se os critérios de aceite foram satisfeitos; caso contrário, o ciclo se repete até que a história seja concluída com êxito. Ao término de cada história, seus resultados não são carregados diretamente para a execução seguinte, evitando o acúmulo progressivo de estado que caracteriza arquiteturas tradicionais de agentes.
 
-Um aspecto central dessa abordagem é o princípio de \textit{Fresh Context}, descrito por Huntley~\cite{ghuntley2025ralph}: ao iniciar cada nova história, o contexto de execução é completamente reinicializado. Antes de qualquer instrução sobre a nova história, os aprendizados gerais extraídos das histórias anteriores são injetados como primeira entrada nesse novo contexto, de forma estruturada e explícita. Dessa maneira, o paradigma preserva o conhecimento relevante acumulado sem herdar o ruído, as redundâncias e as informações obsoletas que degradam progressivamente a qualidade das respostas em execuções longas, mitigando ativamente o fenômeno de \textit{context rot}~\cite{hong2025context}.
+Um aspecto central da abordagem de \textcite{ghuntley2025ralph} é o princípio de \textit{Fresh Context}. Ao concluir uma história e avançar para a seguinte, o fluxo descarta a janela de contexto anterior. A nova história inicia em uma janela limpa, recebendo de forma explícita e compacta apenas os aprendizados acumulados previamente. Assim, o histórico integral de depuração, erros transitórios e tentativas descartadas não contamina as iterações futuras, preservando o conhecimento operacional relevante enquanto limita o crescimento do contexto. \textcite{hong2025context} discutem o efeito do crescimento do contexto sobre a qualidade das respostas.
 
-Em sua formulação original, o \textit{Ralph Wiggum Loop} foi concebido especificamente para fluxos de engenharia de software, com etapas voltadas à definição de funcionalidades, requisitos, critérios de aceite e integração com sistemas de versionamento como Git. Ainda assim, seus princípios de execução \textit{stateless} e validação iterativa apresentam relevância direta para os problemas discutidos na literatura de LLMs. A validação acadêmica dessa abordagem foi reforçada pelo estudo de McComb et al.~\cite{supervising_ralph_wiggum_2026}, que avaliou o impacto de agentes baseados no \textit{Ralph Wiggum Loop} na resolução de problemas complexos de design de engenharia, confirmando a eficácia do paradigma \textit{stateless} em contextos que exigem raciocínio estruturado e iterativo. Este trabalho se apoia nesses fundamentos para justificar o uso do paradigma, adaptando sua orquestração para a resolução de questões de propósito geral em múltiplos domínios do conhecimento.
+Em sua formulação original, o \textit{Ralph Wiggum Loop} foi concebido especificamente para fluxos de engenharia de software, com etapas voltadas à definição de funcionalidades, requisitos, critérios de aceite e integração com sistemas de versionamento como Git. Ainda assim, seus princípios de execução \textit{stateless} e validação iterativa apresentam relevância direta para os problemas discutidos na literatura de LLMs. A validação acadêmica dessa abordagem foi corroborada por \textcite{supervising_ralph_wiggum_2026}, que avaliaram ciclos agênticos baseados no \textit{Ralph Wiggum Loop} em problemas complexos de projeto de engenharia, confirmando a eficácia do paradigma \textit{stateless} em contextos que exigem raciocínio estruturado e iterativo. Entretanto, em sua formulação original, o \textit{Ralph Wiggum Loop} pressupõe a existência de código executável, testes objetivos determinísticos e um repositório versionado como produto final. Este trabalho se apoia nesses fundamentos para justificar o uso do paradigma, adaptando sua orquestração para a resolução de questões de propósito geral em múltiplos domínios do conhecimento.
 
-
-% =================================================
 \section{Metodologia}
-% =================================================
+\label{sec:metodologia}
+
+A adaptação do \textit{Ralph Wiggum Loop} de \textcite{ghuntley2025ralph} para perguntas em linguagem natural preserva a decomposição em tarefas executadas em janelas de contexto limpas (\textit{Fresh Context}) e a verificação iterativa por critérios de aceite. Na formulação original, o produto é construído em um repositório versionado e testes automatizados ajudam a verificar cada história de usuário. No fluxo adaptado, as unidades de trabalho são tarefas de raciocínio. O modelo avalia cada resolução segundo critérios semânticos e técnicos, e uma fase de síntese reúne os resultados aprovados em uma resposta ao enunciado.
+
+A Figura~\ref{fig:ralph_loop_adaptado} apresenta as três macrofases da arquitetura. O \textbf{Planejamento (A)} valida a decomposição da pergunta. A \textbf{Execução em Loop (B)} resolve e verifica as tarefas. A \textbf{Criação da Resposta Final (C)} verifica a suficiência do conjunto e redige a resposta. O \textbf{registro de resultados aprovados} mantém o histórico das conclusões e de suas revisões. A \textbf{memória de aprendizados pontuais} leva fatos parciais e dados literais do enunciado às novas janelas de contexto, com indicação de origem.
 
 \begin{figure*}[tb]
   \centering
-  \includegraphics[width=\textwidth]{diagrams/ralph_loop_adaptado_png}
-  \caption{Visão geral do \textit{Ralph Wiggum Loop} adaptado para resolução de perguntas em linguagem natural.}
+  \includegraphics[width=\textwidth]{diagrams/Ralph Loop Adaptado V2.png}
+  \caption{Visão geral do \textit{Ralph Wiggum Loop} adaptado. O fluxo abrange planejamento validado, execução em janelas de contexto limpas e criação da resposta final.}
   \label{fig:ralph_loop_adaptado}
 \end{figure*}
 
-
-% =============================================================
-%  METODOLOGIA — Adaptação do Ralph Wiggum Loop
-% =============================================================
-
-A adaptação do \textit{Ralph Wiggum Loop} para um contexto generalista de resolução de perguntas em linguagem natural exige ajustes estruturais em relação à formulação original, que foi concebida exclusivamente para fluxos de engenharia de software. A Figura~\ref{fig:ralph_loop_adaptado} apresenta uma visão geral do fluxo proposto, que preserva os princípios centrais do paradigma original, representado na Figura~\ref{fig:ralph_loop_original}.
-
-Em linhas gerais, propomos uma conversão do conceito de histórias de usuário para tarefas, o que nos permite manter um fluxo muito próximo do original, contendo as etapas de ``Planejamento'' e ``Execução em Loop''. Entretanto, passa a ser necessário considerar a criação de um retorno ao usuário, algo que não constitui uma preocupação no \textit{Ralph Wiggum Loop} original. Dessa forma, incorporamos uma nova fase após o fluxo de execução, denominada ``Criação da Resposta Final'', que contém toda a lógica necessária para agrupar os resultados produzidos pelas tarefas anteriores em uma resposta que apresente o conteúdo e o formato esperados pelo usuário.
-
-Para ilustrar concretamente cada etapa do fluxo, adota-se ao longo desta seção o seguinte \textit{input} de referência:
+O mesmo enunciado ilustra as etapas do fluxo.
 
 \begin{exemplo}
-Qual dos seguintes números é simultaneamente primo, par e maior que 2?
-
-\begin{enumerate}[label=\Alph*)]
-    \item 2
-    \item 4
-    \item 6
-    \item Nenhuma das anteriores
-\end{enumerate}
+\textit{Qual dos seguintes números é simultaneamente primo, par e maior que 2?}
+\par\smallskip A) 2\quad B) 4\quad C) 6\quad D) Nenhuma das anteriores
 \end{exemplo}
 
-Ao longo da descrição de cada fase, são apresentadas expressões que indicam quais informações compõem a entrada submetida ao modelo e qual saída é esperada. As nomenclaturas adotadas nessas expressões, como ``Pergunta do usuário'' ou ``Template~A.1'', representam os componentes lógicos necessários para montar o \textit{prompt} de cada fase. O termo ``Pergunta do usuário'' refere-se ao \textit{input} original fornecido ao sistema. Os termos na forma ``Template~X'' referem-se a \textit{prompts} fixos de instrução, cuja função é orientar o modelo sobre o que deve fazer naquela etapa específica. Já os termos na forma ``Resultado Fase~X'' referem-se à saída produzida pelo modelo em uma etapa anterior, que pode ser reutilizada como entrada em etapas seguintes. Essas expressões não descrevem uma implementação concreta, mas sim a organização conceitual das informações que devem ser reunidas para que cada etapa do fluxo cumpra sua função.
-
-
-% ──────────────────────────────────────────────────────────────
-% A. Planejamento
-% ──────────────────────────────────────────────────────────────
 \subsection{Planejamento}
 
-O planejamento é o início de todo o fluxo, compreendendo duas etapas que preparam toda a estrutura de execução: a definição dos critérios que a resposta final deverá respeitar e a decomposição da pergunta em tarefas autônomas e verificáveis.
+A macrofase de Planejamento transforma o enunciado do usuário em um plano de raciocínio verificado antes que qualquer tarefa ingresse na execução. Ela é composta por \textbf{quatro subetapas sequenciais}, formando um ciclo interno de auditoria semântica entre a proposição do plano (A.2) e sua validação (A.3), seguido pelo registro inicial dos dados literais do enunciado (A.4).
 
+\subsubsection{Definição dos critérios de aceite gerais (A.1)}
+\label{subsec:PlanejamentoA1}
 
-% ————————————————————————
-\subsubsection{Definição dos critérios de aceite gerais} \label{subsec:PlanejamentoA1}
+Essa etapa representa uma adição em relação ao paradigma original. No contexto de engenharia de software, cada tarefa concluída resultava em um commit que preservava o progresso diretamente no repositório, de modo que, ao término de todas as histórias de usuário, o produto final já estava pronto. No fluxo adaptado, entretanto, a conclusão isolada de subtarefas não entrega automaticamente uma resposta consolidada ao usuário. A etapa A.1 estabelece o conteúdo a determinar, o idioma de saída, o formato de apresentação e as restrições declaradas no pedido. Por princípio de fidelidade, diretrizes genéricas de clareza não autorizam inventar limites artificiais de extensão nem converter justificativas opcionais em exigências obrigatórias.
 
-Essa etapa representa uma adição em relação ao paradigma original. No contexto de engenharia de software, cada tarefa concluída resultava em um \textit{commit} que preservava o progresso diretamente no repositório, de modo que, ao término de todas as histórias de usuário, o produto final já estava pronto. No fluxo adaptado, entretanto, a conclusão de todas as tarefas não produz automaticamente uma saída utilizável: após todas as tarefas serem concluídas, é necessário construir uma resposta final que consolide os resultados gerados. Os critérios de aceite gerais definem as regras que essa resposta deverá respeitar, abrangendo aspectos como o idioma a ser utilizado, o formato de apresentação esperado e os tópicos-chave que devem constar no conteúdo final.
-
-A execução desta etapa envolve a associação da pergunta do usuário com instruções estruturadas, representadas pelo Template~A.1. Este gabarito orienta o modelo a analisar o enunciado recebido e produzir as diretrizes gerais que a resposta final precisará satisfazer. Especificamente, as instruções orientam o modelo a identificar o idioma de resposta adequado, a estrutura ideal do formato de saída (como seleção de alternativas ou desenvolvimento textual) e os termos e restrições obrigatórios definidos no enunciado. A relação de entrada e saída que formaliza essa transformação de prompts é descrita na expressão~(\ref{eq:fluxo_a1}):
-
-\begin{multline} \label{eq:fluxo_a1}
-\text{\textit{Pergunta do usuário}} + \text{\textit{Template A.1}} \\
-\longrightarrow \text{\textit{Resultado Fase A.1}}
-\end{multline}
-
-Nesta expressão, ``Pergunta do usuário'' representa o enunciado inicial e as opções de escolha inseridas no sistema, enquanto ``Template~A.1'' constitui o prompt fixo de instrução que orienta a análise. O ``Resultado Fase~A.1'' corresponde à lista final de critérios de aceite gerais que deverão ser satisfeitos para que a resposta final seja homologada.
-
-Os critérios de aceite estruturados gerados no Resultado Fase~A.1 são persistidos localmente (em disco ou em memória) para posterior validação global na fase de Criação da Resposta Final.
+Os critérios resultantes são mantidos pelo orquestrador, separadamente da memória de aprendizados pontuais, para orientar a auditoria de cobertura do plano em A.3, a avaliação global de suficiência em C.1 e a redação final em C.3.
 
 \begin{exemplo}
-Considerando o \textit{input} de referência, o modelo deveria retornar uma lista de critérios como os seguintes.
-
-\saidaLLM
-
-\begin{quote}
-``A pergunta deve ser respondida em Português do Brasil.''
-
-``Responda somente a alternativa, sem conter explicações adicionais.''
-
-``Garanta que o valor encontrado ao final corresponde a uma das alternativas fornecidas.''
-\end{quote}
+\textbf{Exemplo (A.1).} A resposta deve ser redigida em português do Brasil e determinar se algum dos números apresentados é simultaneamente primo, par e maior que 2. O formato deve identificar a alternativa correspondente entre A e D.
 \end{exemplo}
 
+\subsubsection{Quebra em tarefas de objetivo único com critérios de aceite individuais (A.2)}
+\label{subsec:PlanejamentoA2}
 
-% ————————————————————————
-\subsubsection{Quebra em tarefas de objetivo único com critérios de aceite individuais} \label{subsec:PlanejamentoA2}
+A etapa A.2 é responsável por decompor o enunciado do usuário em uma sequência ordenada de tarefas de objetivo único. Cada tarefa possui identificação própria, descrição autossuficiente, pelo menos um critério de aceite e, quando necessário, dependências lógicas explícitas em relação a tarefas anteriores. A saída de A.2 é um \textbf{plano candidato}. A auditoria da etapa A.3 decide se esse plano pode entrar na fila de execução.
 
-A segunda etapa do planejamento é responsável por quebrar a pergunta do usuário em pequenas tarefas autônomas. Cada tarefa precisa ter pelo menos um critério de aceite, isto é, uma condição que define o conteúdo esperado para que a tarefa possa ser considerada concluída. A ideia central é criar tarefas que gerem insumos capazes de, em conjunto, sustentar a construção da resposta final.
+A formulação do plano obedece a cinco princípios de projeto destinados a prevenir ambiguidades e vieses precoces: (i) evitar especificações redundantes de entradas e saídas que compitam com os critérios de aceite; (ii) assegurar que os critérios de uma mesma tarefa sejam \textbf{complementares entre si}, nunca mutuamente exclusivos; (iii) exigir que toda tarefa apresente resultado acompanhado de \textbf{explicação fundamentada} (fórmulas, substituições com unidades, convenções ou justificativa lógica), tornando o raciocínio auditável na verificação local; (iv) preservar \textbf{neutralidade epistêmica}, mantendo conclusões, valores, classificações e ordenações em aberto no enunciado das tarefas e dos critérios, sem antecipar respostas; e (v) permitir dependências lógicas explícitas entre tarefas, mediadas pela memória de aprendizados, sem violar o princípio do objetivo único.
 
-Esta etapa é operacionalizada ao submeter a pergunta do usuário juntamente com o Template~A.2, cuja finalidade é instruir o modelo a realizar a decomposição em tarefas de responsabilidade única. O template orienta a caracterização detalhada de cada tarefa (como as respectivas entradas e saídas esperadas), deixando explícito que o contexto não será compartilhado diretamente entre as iterações subsequentes para mitigar o \textit{context rot}. Adicionalmente, exige-se que cada tarefa traga seus próprios critérios de aceite individuais e restrições de escopo que evitem resoluções precoces do problema principal. A relação operacional de transformação é formalizada na expressão~(\ref{eq:fluxo_a2}):
-
-\begin{multline} \label{eq:fluxo_a2}
-\text{\textit{Pergunta do usuário}} + \text{\textit{Template A.2}} \\
-\longrightarrow \text{\textit{Resultado Fase A.2}}
-\end{multline}
-
-Na formulação descrita, ``Pergunta do usuário'' corresponde ao enunciado principal que orienta a resolução, ``Template~A.2'' identifica o prompt estruturado que instrui o modelo a realizar a divisão em tarefas, e ``Resultado Fase~A.2'' é o cronograma resultante contendo a lista ordenada de tarefas e as condições de aceitação individuais de cada uma delas. O Resultado Fase~A.2 gerado é armazenado localmente para posterior coordenação na fase de Execução em Loop.
+Quando A.3 reprova um plano candidato, A.2 é reexecutada em uma \textbf{nova janela de contexto} com a pergunta original, o último plano reprovado, o diagnóstico da reprovação e os limites de planejamento. O \textbf{escalonamento de temperatura} reduz a chance de repetir um plano reprovado. O primeiro candidato usa a temperatura base da sessão. O segundo usa $0{,}5$, e do terceiro ao quinto a temperatura é $1{,}0$.
 
 \begin{exemplo}
-Considerando o \textit{input} de referência, o modelo deveria retornar uma decomposição como a seguinte.
-
-\saidaLLM
-
-\textbf{Tarefa 1}
-\begin{itemize}
-    \item Tarefa: ``Dadas as opções (2, 4, 6), identifique quais desses números são primos.''
-    \item Critérios de aceite:
-    \begin{itemize}
-        \item ``Deve retornar a lista de números primos encontrados nas alternativas.''
-        \item ``Deve incluir uma breve explicação da regra de identificação de números primos.''
-        \item ``A resposta não deve tentar resolver a questão final.''
-        \item ``A resposta não deve avaliar nenhuma outra condição.''
-    \end{itemize}
-\end{itemize}
-
-\textbf{Tarefa 2}
-\begin{itemize}
-    \item Tarefa: ``Dadas as opções (2, 4, 6), identifique quais desses números são pares.''
-    \item Critérios de aceite:
-    \begin{itemize}
-        \item ``Deve retornar a lista de números pares encontrados nas alternativas.''
-        \item ``Deve incluir uma breve explicação da regra de identificação de números pares.''
-        \item ``A resposta não deve tentar resolver a questão final.''
-        \item ``A resposta não deve avaliar nenhuma outra condição.''
-    \end{itemize}
-\end{itemize}
-
-\textbf{Tarefa 3}
-\begin{itemize}
-    \item Tarefa: ``Dadas as opções (2, 4, 6), identifique quais desses números são estritamente maiores que 2.''
-    \item Critérios de aceite:
-    \begin{itemize}
-        \item ``Deve retornar a lista de números maiores que 2 encontrados nas alternativas.''
-        \item ``Deve incluir uma breve justificativa matemática para a comparação estabelecida.''
-        \item ``A resposta não deve tentar resolver a questão final.''
-        \item ``A resposta não deve avaliar nenhuma outra condição.''
-    \end{itemize}
-\end{itemize}
+\textbf{Exemplo (A.2).} Para o enunciado de referência, um plano candidato adequado define quatro tarefas: T1 (identificar, com justificativa, quais valores dentre 2, 4 e 6 são primos), T2 (identificar quais são pares), T3 (identificar quais são estritamente maiores que 2) e T4 (dependente de T1, T2 e T3, determinar a interseção dos três conjuntos e mapear o resultado às alternativas A--D, com explicação). Cada tarefa combina critérios complementares que exigem justificativa e delimitam estritamente o seu escopo analítico.
 \end{exemplo}
 
+\subsubsection{Validação semântica da decomposição (A.3)}
+\label{subsec:PlanejamentoA3}
 
-% ──────────────────────────────────────────────────────────────
-% B. Execução em Loop
-% ──────────────────────────────────────────────────────────────
+Os critérios individuais do plano orientam as verificações locais em B.2. A etapa A.3 audita o plano candidato antes de liberar a execução. Em uma janela limpa e na temperatura base da sessão, A.3 compara o plano com o enunciado original e com os critérios gerais de A.1.
+
+A auditoria avalia o plano segundo uma \textbf{rubrica fixa de sete princípios}.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Fidelidade.} Preservação integral de referentes, unidades, relações temporais, condições simultâneas e restrições do enunciado, sem omissão de premissas nem troca de grandezas.
+\item \textbf{Neutralidade.} Ausência de resultados, classificações, comparações ou prioridades antecipadas que não constem no pedido original.
+\item \textbf{Aplicabilidade.} Previsão explícita de verificação ou justificativa para toda fórmula ou método planejado.
+\item \textbf{Qualidade dos critérios.} Verificabilidade objetiva, complementaridade interna e exigência de resultado fundamentado.
+\item \textbf{Coerência.} Delimitação clara de escopo, ordem executável e validade das dependências lógicas declaradas.
+\item \textbf{Cobertura.} Suficiência do conjunto de tarefas, incluindo sua integração para alcançar a determinação pedida, reservando à síntese final apenas a redação e a conferência literal.
+\item \textbf{Necessidade.} Eliminação de tarefas burocráticas, redundantes ou dedicadas apenas a copiar dados ou formatar marcadores finais.
+\end{enumerate}
+
+Em caso de reprovação, A.3 emite um diagnóstico estruturado identificando a tarefa, o critério afetado, o defeito bloqueante e o ajuste investigativo necessário, devolvendo o fluxo a A.2 até o limite de \textbf{cinco planos candidatos}. Caso o limite se esgote sem aprovação, a sessão encerra-se sob \textbf{política de encerramento seguro (\textit{fail-closed})}, recusando-se a executar um plano inválido. Somente após aprovação em A.3 o plano é confirmado uma única vez na fila de execução.
+
+\subsubsection{Extração de aprendizados iniciais do enunciado (A.4)}
+\label{subsec:PlanejamentoA4}
+
+Com o plano de ação estruturado e validado, a etapa A.4 executa em janela isolada recebendo \textbf{exclusivamente a pergunta original}, sem acesso aos critérios de A.1 nem às tarefas de A.2. Sua função é registrar dados literais e atômicos presentes no enunciado: valores numéricos acompanhados de unidades, alternativas literais com suas letras, fórmulas fornecidas, tabelas, definições e condições simultâneas, sem efetuar cálculos, conversões ou deduções. Esses registros pré-populam a \textbf{memória de aprendizados pontuais} com marcação explícita de origem vinculada ao enunciado antes do início da primeira tarefa. Esse mecanismo protege a integridade factual sob o regime de \textit{Fresh Context}, evitando que a omissão de um detalhe na descrição de uma subtarefa provoque perda de informação. Quando o enunciado não contém dados específicos a destacar, a lista vazia constitui saída válida.
+
+\begin{exemplo}
+\textbf{Exemplo (A.4).} Para o enunciado de referência, A.4 registra os aprendizados pontuais abaixo.
+\par\smallskip \textit{(Origem: Enunciado)} Alternativas A) 2, B) 4, C) 6 e D) Nenhuma das anteriores.
+\par\smallskip \textit{(Origem: Enunciado)} O número deve ser simultaneamente primo, par e maior que 2.
+\end{exemplo}
+
 \subsection{Execução em Loop}
 
-A fase de execução preserva a estrutura iterativa do paradigma original, mas adapta o mecanismo de conclusão de cada unidade de trabalho. Na formulação original, a conclusão de uma história de usuário é verificada por meio da execução de testes automatizados e da análise dos critérios de aceite associados ao código produzido. No fluxo adaptado, como não há código a ser testado, o modelo simplesmente resolve a tarefa selecionada e, em seguida, verifica se o resultado satisfaz os critérios de aceite individuais definidos no planejamento. Caso os critérios não sejam atingidos, o modelo repete a resolução da mesma tarefa até que sejam satisfeitos.
+A macrofase de Execução em Loop preserva a estrutura iterativa do paradigma original, mas adapta o mecanismo de conclusão de cada unidade de trabalho. Na formulação original, a conclusão de uma história de usuário é verificada por meio da execução de testes automatizados e da análise dos critérios de aceite associados ao código produzido. No fluxo adaptado, como não há código a ser testado, o modelo resolve a tarefa selecionada e, em seguida, verifica se o resultado satisfaz os critérios de aceite individuais definidos no planejamento (A.2) e a validade técnica exigida pelo \textit{harness}. Caso algum critério não seja atingido, a tarefa é refeita até que todos sejam satisfeitos ou até o limite de tentativas. Para conter o \textit{context rot}, descrito por \textcite{hong2025context}, cada tarefa, bem como cada etapa dentro do loop, inicia em uma janela de contexto limpa (\textit{Fresh Context}), recebendo explicitamente apenas o estado necessário a cada etapa, conforme a Seção~\ref{sec:metodologia}.\ref{subsec:politicas_operacionais}.
 
-Ao concluir uma tarefa com sucesso, o modelo realiza dois registros distintos com finalidades diferentes: \textbf{(i)} persiste a resposta aprovada em armazenamento local ou na memória da aplicação, em formato suficientemente estruturado para que cada resultado possa ser recuperado individualmente, servindo de insumo para a fase de Criação da Resposta Final; e \textbf{(ii)} extrai os aprendizados pontuais da execução, isto é, informações objetivas descobertas ao longo das tentativas, que serão injetados no contexto da próxima tarefa como mecanismo de \textit{Fresh Context}. É fundamental ressaltar que esses dois registros têm escopos completamente distintos: os resultados armazenados alimentam exclusivamente a fase de Criação da Resposta Final; os aprendizados pontuais têm papel restrito à Execução em Loop e não participam da construção da resposta final. Antes de iniciar a execução da tarefa seguinte, o contexto é reinicializado, ou seja, o contexto é descartado e, atravez de uma nova chamada ao modelo, é recriado e os aprendizados acumulados são injetados como primeira entrada do novo contexto, de forma estruturada e explícita. Esse mecanismo garante que o conhecimento relevante seja preservado sem que o ruído e as redundâncias das etapas anteriores sejam herdados, mitigando ativamente o fenômeno de \textit{context rot}~\cite{hong2025context}.
+\subsubsection{Seleção e resolução da tarefa (B.1)}
+\label{subsec:ExecucaoB1}
 
-Após cada tarefa concluída, o fluxo verifica programaticamente se ainda existem tarefas disponíveis na lista produzida pelo planejamento. Caso haja, uma nova iteração é iniciada: o contexto é reinicializado, os aprendizados acumulados são injetados e a próxima tarefa é selecionada. Caso contrário, o fluxo avança para a fase de Criação da Resposta Final, levando consigo apenas os resultados armazenados, sem os aprendizados pontuais. Essa verificação é puramente programática e não envolve chamada ao LLM.
+A cada ciclo, a próxima tarefa pendente na fila é selecionada e iniciada em uma \textbf{janela de contexto vazia}. A etapa B.1 recebe apenas a descrição da tarefa, o seu \textbf{conjunto efetivo de critérios} (os critérios definidos no planejamento acrescidos dos critérios invariantes do \textit{harness}), os aprendizados pontuais acumulados com indicação de origem de cada fato, eventuais resultados prévios explicitamente submetidos à revisão (quando a tarefa origina-se de C.2) e, a partir da segunda tentativa, o registro estruturado das tentativas reprovadas anteriores e dos respectivos motivos de rejeição.
 
-
-% ————————————————————————
-\subsubsection{Seleção da tarefa e resolução} \label{subsec:ExecucaoB1}
-
-Essa subseção corresponde às etapas B.1 e B.2 do fluxo ilustrado na Figura~\ref{fig:ralph_loop_adaptado}: a seleção da próxima tarefa disponível na lista gerada pelo planejamento (B.1) e sua subsequente resolução pelo modelo (B.2). Ao iniciar uma nova tarefa, e somente nesse momento, o contexto é reinicializado. Os aprendizados pontuais acumulados nas tarefas anteriores são injetados no início do novo contexto, antes da descrição da tarefa atual, garantindo continuidade do conhecimento relevante sem carregar o ruído das execuções anteriores. Na primeira tarefa do ciclo, não há aprendizados acumulados, de modo que o contexto inicial contém apenas a tarefa a ser resolvida.
-
-Para processar esta etapa, a descrição da tarefa selecionada é enviada ao modelo em conjunto com o Template~B.1 e, caso existam iterações anteriores concluídas, com a memória de aprendizados acumulados. O Template~B.1 impõe um limite estrito ao modelo, instruindo-o a focar unicamente no escopo demarcado para a tarefa e a abster-se de resolver a questão final prematuramente. O fluxo lógico de processamento de entradas e geração de respostas preliminares é modelado na expressão~(\ref{eq:fluxo_b1}):
-
-\begin{multline} \label{eq:fluxo_b1}
-\text{\textit{Aprendizados Acumulados}} \\
-+ \text{\textit{Tarefa Selecionada}} + \text{\textit{Template B.1}} \\
-\longrightarrow \text{\textit{Resultado Preliminar B}}
-\end{multline}
-
-Nessa relação operacional, ``Aprendizados Acumulados'' refere-se ao conjunto de anotações internas compactas sintetizadas nas iterações anteriores (que se inicia vazio), ``Tarefa Selecionada'' consiste no bloco descritivo e critérios individuais definidos em Resultado Fase~A.2, e ``Template~B.1'' é o prompt estruturado de instrução. A variável ``Resultado Preliminar~B'' denota a resposta preliminar produzida que será submetida à validação. O Resultado Preliminar~B gerado por esta operação é subsequentemente direcionado à fase de controle de qualidade para validação individual dos critérios.
+Para cada tarefa, B.1 produz duas informações complementares: o desenvolvimento completo do raciocínio (necessário para a auditoria técnica em B.2) e uma conclusão resumida (que permite consultas compactas em etapas posteriores), além de vereditos fundamentados (\textbf{confirmado} ou \textbf{substituído}) quando se trata de uma tarefa revisora. A resolução admite tanto resultados exatos quanto aproximações ou escolhas por melhor ajuste devidamente justificadas, desde que o caráter aproximado seja declarado explicitamente, sem apresentar um valor aproximado como igualdade exata. Em retentativas após reprovação de B.2, B.1 inicia em janela nova com temperatura elevada ($1{,}0$), orientada a enfrentar diretamente a objeção apontada preservando conclusões válidas não refutadas.
 
 \begin{exemplo}
-Considerando a Tarefa~1 como primeira tarefa do ciclo, o contexto não contém aprendizados acumulados.
-
-\saidaLLM
-
-\begin{quote}
-``Entre as alternativas (2, 4, 6), somente o número 2 é primo. Um número primo é aquele divisível exclusivamente por 1 e por ele mesmo. O número 4 possui divisores adicionais (1, 2 e 4) e o 6 também (1, 2, 3 e 6), portanto nenhum dos dois é primo. Resultado: [2].''
-\end{quote}
+\textbf{Exemplo (B.1 --- Tarefa T1).} Em janela limpa contendo apenas os dois aprendizados iniciais do enunciado, B.1 resolve T1 verificando os divisores de 2, 4 e 6 e produz a conclusão autossuficiente: \textit{``Entre as alternativas numéricas (2, 4, 6), apenas o número 2 é primo, pois admite exatamente dois divisores positivos distintos (1 e 2), enquanto 4 (divisível por 2) e 6 (divisíveis por 2 e 3) são compostos.''}
 \end{exemplo}
 
+\subsubsection{Verificação local de critérios e validade técnica (B.2)}
+\label{subsec:ExecucaoB2}
 
-% ————————————————————————
-\subsubsection{Verificação dos critérios de aceitação da tarefa} \label{subsec:ExecucaoB2}
-
-Essa etapa verifica se o Resultado Preliminar~B produzido na etapa anterior atende a todos os critérios de aceite individuais associados à tarefa em execução. Trata-se de um mecanismo de controle de qualidade interno: se todos os critérios forem atendidos, o fluxo avança para o armazenamento do resultado; caso contrário, a tarefa é reapresentada ao modelo para uma nova tentativa. É importante destacar que, ao contrário do que ocorre na transição entre tarefas distintas, o contexto \emph{não} é reinicializado durante as tentativas de repetição de uma mesma tarefa. Essa escolha é intencional e tambem é usada no \textit{Ralph Loop} original: a tentativa anterior, com os critérios não satisfeitos explicitamente sinalizados, permanece no contexto e auxilia o modelo a identificar o que deve ser corrigido na próxima execução.
-
-Esta validação lógica é formalizada na expressão~(\ref{eq:fluxo_b2}), onde se cruzam os resultados da inferência com os critérios estabelecidos:
-
-\begin{multline} \label{eq:fluxo_b2}
-\text{\textit{Resultado Preliminar B}} \\
-+ \text{\textit{Critérios da Tarefa}} + \text{\textit{Template B.2}} \\
-\longrightarrow \text{\textit{Decisão (Aprovado / Reprovado)}}
-\end{multline}
-
-Nesta expressão, ``Resultado Preliminar~B'' é a resposta candidata produzida pelo modelo, ``Critérios da Tarefa'' corresponde às condições específicas indexadas no Resultado Fase~A.2, e ``Template~B.2'' é o prompt estruturado de validação que define as regras do processo de qualidade, culminando na ``Decisão (Aprovado / Reprovado)''. Esta etapa de validação operacionaliza-se por meio do Template~B.2, o \textbf{Cenário de reprovação e nova tentativa.}
-
-\begin{exemplo}
-Considere a Tarefa~2 (``identifique quais números são pares''). O aprendizado acumulado da Tarefa~1 já está no contexto: ``O único número primo entre as alternativas é o 2''. Suponha que o modelo produza na primeira tentativa:
-
-\saidaLLM
-
-\begin{quote}
-``Todos os números 2, 4 e 6 são pares, pois são divisíveis por 2. No entanto, como apenas o 2 é primo (identificado anteriormente) e o 2 não é maior que 2, nenhuma alternativa satisfaz simultaneamente as três condições. Portanto, a resposta é D) Nenhuma das anteriores.''
-\end{quote}
-
-Avaliando esse resultado contra os critérios da Tarefa~2:
-
-\saidaLLM
-
-\begin{quote}
-\begin{itemize}
-  \item ``Deve retornar a lista de números pares.'' \\ \textit{Atendido}: os três números foram identificados.
-  \item ``Deve incluir explicação da regra de identificação de pares.'' \\ \textit{Atendido}: a divisibilidade por 2 foi mencionada.
-  \item ``A resposta não deve tentar resolver a questão final.'' \\ \textbf{Não atendido}: o modelo antecipou a resposta final.
-  \item ``A resposta não deve avaliar nenhuma outra condição.'' \\ \textbf{Não atendido}: o modelo cruzou condições de outras tarefas.
-\end{itemize}
-Decisão: \textbf{Reprovado}.
-\end{quote}
-
-O fluxo retorna à resolução da Tarefa~2, mantendo o contexto com a tentativa reprovada e os critérios não satisfeitos identificados. Na segunda tentativa, com o \textit{feedback} anterior no contexto, o modelo retorna:
-
-\saidaLLM
-
-\begin{quote}
-``Entre as alternativas (2, 4, 6), todos os três números são pares, pois cada um deles é divisível por 2 sem deixar resto (2÷2=1, 4÷2=2, 6÷2=3). Resultado: [2, 4, 6].''
-\end{quote}
-
-Todos os critérios da Tarefa~2 são agora atendidos. Decisão: \textbf{Aprovado}. O fluxo avança.
-\end{exemplo}
-
-
-% ————————————————————————
-\subsubsection{Armazenamento do resultado} \label{subsec:ExecucaoB3}
-
-Quando a resposta de uma tarefa é aprovada na verificação dos critérios de aceite, ela é persistida localmente. Somente essa resposta aprovada é armazenada: todo o ruído gerado pelos ciclos de tentativa anteriores (incluindo respostas reprovadas, histórico de verificações e \textit{feedback} intermediário) é descartado na reinicialização do contexto. O armazenamento é indexado por tarefa, de modo que cada resultado possa ser recuperado individualmente como insumo exclusivo da fase de Criação da Resposta Final. A persistência é meramente operacional e não envolve novas chamadas ao modelo, sendo formalizada na expressão~(\ref{eq:fluxo_b3}):
-
-\begin{equation} \label{eq:fluxo_b3}
-\text{\textit{Resposta Aprovada}} \longrightarrow \text{\textit{Armazenamento local}}
-\end{equation}
-
-Nesta expressão, ``Resposta Aprovada'' representa a solução da tarefa que atendeu satisfatoriamente a todos os critérios na etapa anterior, a qual é direcionada para o ``Armazenamento local'', que consiste na persistência física (em disco ou memória) indexada pelo identificador da tarefa correspondente.
-
-\begin{exemplo}
-A Tarefa~2 exigiu duas tentativas antes de ser aprovada. Somente a segunda é armazenada. A primeira tentativa reprovada, aquela que antecipou indevidamente a resposta final, permanece apenas no contexto ativo durante o ciclo de repetição e é descartada na reinicialização.
-
-Ao término da Execução em Loop, o armazenamento contém exclusivamente as respostas aprovadas de cada tarefa:
+A etapa B.2 audita a resolução preliminar em nova janela de contexto, na temperatura base da sessão. Ela verifica os critérios de aceite definidos no planejamento e os critérios fixos que o \textit{harness} acrescenta à tarefa.
 
 \begin{itemize}
-  \item Tarefa~1: ``Entre as alternativas (2, 4, 6), somente o número 2 é primo. Um número primo é aquele divisível exclusivamente por 1 e por ele mesmo. O número 4 possui divisores adicionais (1, 2 e 4) e o 6 também (1, 2, 3 e 6), portanto nenhum dos dois é primo. Resultado: [2].''
-  \item Tarefa~2: ``Entre as alternativas (2, 4, 6), todos os três números são pares, pois cada um deles é divisível por 2 sem deixar resto (2÷2=1, 4÷2=2, 6÷2=3). Resultado: [2, 4, 6].''
-  \item Tarefa~3: ``Os números estritamente maiores que 2 entre as alternativas são 4 e 6. O número 2 não satisfaz essa condição pois 2~>~2 é falso. Resultado: [4, 6].''
+\item \textbf{Critério obrigatório de validade técnica (em toda tarefa).} Exige que a resolução se apoie em premissas fornecidas ou justificadas, preserve os referentes do enunciado e demonstre a aplicabilidade do método. A verificação também avalia a coerência entre cálculo, explicação e conclusão, bem como a equivalência da evidência exigida para comparar candidatos.
+\item \textbf{Critério obrigatório de verificação de revisão (em tarefas revisoras criadas por C.2).} Exige que cada resultado sob auditoria receba exatamente um veredito (\textbf{confirmado} ou \textbf{substituído}) efetivamente demonstrado pela investigação, vedando substituições motivadas apenas por recência ou reformulação estilística.
 \end{itemize}
 
-Esse conjunto é entregue à fase de Criação da Resposta Final como base exclusiva para a construção da resposta.
-\end{exemplo}
+Para garantir enquadramento preciso do escopo, B.2 recebe a descrição da tarefa, a resolução preliminar, os critérios de aceite, eventual proposta de revisão e a memória de aprendizados (utilizada estritamente para conferência factual de dados, nunca como critério de aceite adicional).
 
-
-% ————————————————————————
-\subsubsection{Armazenamento dos aprendizados pontuais} \label{subsec:ExecucaoB4}
-
-Os aprendizados pontuais funcionam como as ``anotações internas'' do fluxo de \textit{thinking}: são fatos secos e objetivos descobertos durante a execução de uma tarefa que podem ser úteis para guiar as tarefas subsequentes. Esses aprendizados não devem ser conceitos redundantes ou óbvios, mas sim dados de controle, metadados operacionais e restrições práticas descobertas na execução, como, por exemplo, registrar uma versão da linguagem específica disponível no ambiente. A extração de aprendizados considera o contexto completo da tarefa, incluindo as tentativas reprovadas, pois fatos úteis podem ter emergido mesmo em execuções que não passaram na verificação de critérios. Os aprendizados pontuais têm escopo estritamente restrito à Execução em Loop: são injetados no início do contexto de cada nova tarefa para subsidiar a resolução, mas não são incluídos, em nenhuma hipótese, na fase de Criação da Resposta Final.
-
-A extração de conhecimento é estruturada ao aplicar o Template~B.4 sobre o histórico completo de execução da tarefa. A instrução exige que o modelo compile exclusivamente fatos concretos descobertos durante as tentativas (aprovadas ou não), registrando-os em formato de tópicos sucintos e secos, sem justificativas ou descrições narrativas de processo. A geração dessas anotações internas é representada na expressão~(\ref{eq:fluxo_b4}):
-
-\begin{multline} \label{eq:fluxo_b4}
-\text{\textit{Contexto Completo da Tarefa}} + \text{\textit{Template B.4}} \\
-\longrightarrow \text{\textit{Aprendizados Pontuais}}
-\end{multline}
-
-Nessa expressão, ``Contexto Completo da Tarefa'' compreende todo o histórico acumulado no contexto (incluindo tentativas anteriores reprovadas e interações com o validador), ``Template~B.4'' representa o prompt fixo que rege a compilação puramente factual, e ``Aprendizados Pontuais'' representa os tópicos secos resultantes anexados à Memória Acumulada. Os aprendizados pontuais resultantes são anexados à Memória Acumulada da aplicação. Diferente dos resultados estruturados de B.3, esses fatos acumulados destinam-se unicamente a guiar os novos contextos das tarefas subsequentes e não alimentam a resposta do usuário.
+A aprovação exige o cumprimento de todos os critérios aplicáveis. B.2 avalia a validade técnica e a validade da revisão de forma independente. Quando algum critério falha, B.2 identifica o problema e indica o que investigar na nova tentativa de B.1, executada em janela limpa com temperatura $1{,}0$. A quinta reprovação encerra a sessão sob a política \textit{fail-closed}.
 
 \begin{exemplo}
-Após a conclusão da Tarefa~1 (identificação de números primos), a Memória Acumulada conteria um único aprendizado pontual realmente útil para guiar as etapas subsequentes, em vez de uma cópia da resposta completa gerada na etapa anterior ou de definições óbvias:
-
-\saidaLLM
-
-\begin{quote}
-``Um número primo é aquele que só é divisível por 1 e por ele mesmo.''
-\\
-``um numero par é aquele que é divisível por 2 sem deixar resto''
-\\
-``Primos entre (2,4,6): [2]''
-\\
-``Pares entre(2,4,6): [2, 4,6]''
-\\
-``Maiores que 2 entre(2,4, 6): [4, 6]''
-\end{quote}
-
-Esse bloco compacto de fatos atômicos é injetado no início do contexto das tarefas subsequentes para auxiliá-las, sem carregar a descrição e o formato verbal da resposta completa gerada anteriormente.
-
-\bigskip
-Como contraponto, o trecho a seguir ilustra o formato \textbf{inválido} de aprendizado, por ser excessivamente verboso, conter contexto processual irrelevante e não focar na restrição operacional útil:
-
-\begin{quote}
-\textit{Inválido:} ``Durante a execução da Tarefa 1, analisamos os números 2, 4 e 6, e depois de validarmos os divisores de cada um deles, concluímos que apenas o 2 é primo pois é divisível apenas por 1 e por ele mesmo.''
-\end{quote}
-
-O aprendizado pontual válido extrai puramente a informação útil: ``Um número primo é aquele que só é divisível por 1 e por ele mesmo.''.
+\textbf{Exemplo (B.2 --- Tarefa T2, cenário de reprovação e recuperação).} Suponha que, na primeira tentativa de T2 (\textit{identificar números pares}), o modelo extrapole o escopo e antecipe a resposta final afirmando que \textit{``como apenas 2 é primo e não é maior que 2, a resposta é D''}. Em janela isolada, B.2 reconhece a validade da verificação de paridade, mas reprova a tentativa por violação de escopo. O \textit{harness} abre então uma nova janela para a segunda tentativa de B.1, fornece o resumo da tentativa rejeitada com o diagnóstico de B.2 e eleva a temperatura para $1{,}0$. O modelo refaz T2 restrito à divisibilidade por 2 (concluindo que 2, 4 e 6 são pares), e uma nova chamada isolada de B.2 (na temperatura base) aprova todos os critérios, incluindo a validade técnica.
 \end{exemplo}
 
-A distinção entre resultado armazenado (etapa anterior) e aprendizado pontual é estrutural e intencional. O resultado é a resposta completa e verificada da tarefa, destinada à síntese da fase de Criação da Resposta Final. O aprendizado é um fragmento seco de fato, destinado exclusivamente a subsidiar a execução das tarefas seguintes dentro do loop.
+\subsubsection{Persistência no registro de resultados aprovados e sincronização de estado (B.3)}
+\label{subsec:ExecucaoB3}
 
+A etapa B.3 grava o resultado aprovado em B.2 no \textbf{registro de resultados aprovados}, sem nova chamada ao modelo. O histórico das tentativas permanece disponível para a extração de aprendizados em B.4. O registro mantém três estados para os resultados. O estado \textbf{vigente} indica um resultado disponível para verificação global e síntese final. O estado \textbf{substituído} preserva o resultado no histórico após sua retirada do conjunto vigente. O estado \textbf{aguardando revalidação} suspende um resultado que depende de uma conclusão substituída.
 
-% ──────────────────────────────────────────────────────────────
-% C. Criação da Resposta Final
-% ──────────────────────────────────────────────────────────────
+B.3 aplica de forma atômica os vereditos de uma tarefa revisora aprovada. Quando um resultado é substituído, seus dependentes diretos e transitivos passam a aguardar revalidação. Quando é confirmado, permanece ou retorna ao estado vigente, e a confirmação fica registrada. A memória de aprendizados suspende a exibição de fatos sem fontes vigentes e volta a exibi-los quando uma fonte é confirmada. Os dados literais extraídos do enunciado em A.4 permanecem disponíveis.
+
+\subsubsection{Extração de aprendizados pontuais (B.4)}
+\label{subsec:ExecucaoB4}
+
+Os aprendizados pontuais funcionam como as ``anotações internas'' do fluxo de raciocínio: são fatos objetivos e autossuficientes descobertos durante a execução de uma tarefa que servem para guiar as etapas subsequentes sem carregar o histórico completo nem conceitos óbvios ou redundantes. Logo após B.3, a etapa B.4 executa em janela própria e isolada, sem herdar a transcrição bruta de B.1, recebendo a descrição da tarefa, o resultado aprovado, o histórico estruturado das tentativas e vereditos e os aprendizados já registrados (para evitar repetições). Embora seu papel principal seja prover insumos para as tarefas seguintes dentro da Execução em Loop, esses registros também permanecem disponíveis como apoio referencial na Criação da Resposta Final, sem jamais substituir os resultados aprovados.
+
+O modelo seleciona fatos concretos descobertos durante as tentativas. Cada aprendizado contém um \textbf{fato compacto} (nomeando explicitamente objeto, grandeza, valor, unidade, sinal, condições ou caráter aproximado) e uma \textbf{breve descrição} que o sustenta. Valores refutados em tentativas rejeitadas, instruções operacionais, critérios de aceite e relatos procedimentais são vedados. Quando uma tarefa restabelece de forma independente um fato já presente na memória, a nova fonte de procedência é associada ao registro existente.
+
+\begin{exemplo}
+\textbf{Exemplo (B.4 --- Tarefas T1 a T4).} Após a aprovação de T1, B.4 registra um único fato novo autossuficiente: \textit{(Origem: T1) Entre 2, 4 e 6, somente o número 2 é primo, pois 4 e 6 possuem divisores próprios além de 1 e si mesmos.} Ao término de T2, T3 e T4, cada ciclo incorpora apenas sua contribuição específica (todos os valores 2, 4 e 6 são pares; apenas 4 e 6 são estritamente maiores que 2; a interseção dos três conjuntos é vazia, correspondendo à alternativa D), alimentando de forma enxuta as etapas subsequentes.
+\end{exemplo}
+
+Concluída a etapa B.4, o fluxo verifica se ainda existem tarefas pendentes na fila. Em caso afirmativo, inicia-se novo ciclo em B.1 com contexto reinicializado; esgotada a fila, o controle avança para a macrofase C.
+
 \subsection{Criação da Resposta Final}
 
-A terceira fase constitui uma adição exclusiva do fluxo adaptado, sem correspondência direta na formulação original. No \textit{Ralph Wiggum Loop} concebido para engenharia de software, o produto final é o próprio código implementado e versionado ao longo das histórias; não há, portanto, necessidade de uma etapa de síntese do conteúdo e geração de resposta. No fluxo adaptado, os resultados das tarefas individuais são fragmentos de raciocínio que precisam ser compilados em uma resposta coesa e completa.
+A terceira macrofase constitui uma adição exclusiva do fluxo adaptado, sem correspondência direta na formulação original. No \textit{Ralph Wiggum Loop} concebido para engenharia de software, o produto final é o próprio código implementado e versionado ao longo das histórias; não há, portanto, necessidade de uma etapa posterior de síntese. No fluxo adaptado, porém, os resultados das tarefas individuais são fragmentos de raciocínio que precisam ser consolidados em uma resposta coesa, completa e fiel ao enunciado.
 
-Após o encerramento do loop, o modelo compila os resultados armazenados e verifica se as informações produzidas são suficientes para satisfazer todos os critérios de aceite gerais definidos no planejamento. Se os critérios forem integralmente atendidos, o modelo constrói a resposta final e a retorna ao usuário. Caso contrário, o sistema infere que o planejamento inicial foi insuficiente para cobrir todos os aspectos da pergunta e inicia uma fase de Planejamento Adicional: o modelo identifica os critérios ainda não atendidos, cria novas tarefas individuais para supri-los e retorna à fase de Execução em Loop. Esse mecanismo garante que lacunas de planejamento sejam identificadas e corrigidas antes que a resposta final seja construída, preservando a completude e a coerência da saída.
+Após o encerramento da Execução em Loop, o modelo reúne os resultados vigentes e verifica se eles são suficientes e internamente consistentes para satisfazer todos os critérios de aceite gerais definidos no planejamento (A.1). Se todos forem atendidos, a resposta final é construída e retornada ao usuário. Caso contrário, o fluxo aciona uma etapa de Planejamento Adicional, na qual são criadas novas tarefas complementares ou tarefas revisoras para sanar as lacunas e contradições identificadas, retornando à Execução em Loop antes de produzir a saída final.
 
+\subsubsection{Verificação global de suficiência e consistência (C.1)}
+\label{subsec:RespostaC1}
 
-% ————————————————————————
-\subsubsection{Compilação dos resultados e verificação dos critérios gerais} \label{subsec:RespostaC1}
+A etapa C.1 avalia exclusivamente os resultados em estado \textbf{vigente} no registro de resultados aprovados, o registro auditável de revisões aplicadas e confirmadas, os critérios gerais estabelecidos em A.1 e os aprendizados pontuais (fornecidos apenas como referência auxiliar, sendo vedado utilizá-los como cobertura substitutiva de um critério).
 
-Essa etapa reúne todos os resultados armazenados durante a Execução em Loop e verifica se o conjunto de informações produzido é suficiente para satisfazer cada um dos critérios de aceite gerais definidos na etapa~A.1. A distinção central em relação à verificação realizada na fase de Execução em Loop reside no escopo da avaliação: na etapa anterior, a verificação possui caráter local, avaliando cada tarefa individualmente frente aos seus próprios critérios; nesta etapa, por outro lado, a avaliação é global, considerando se a união dos dados acumulados atende plenamente ao enunciado geral.
+A auditoria global cumpre duas funções complementares: verificar a \textbf{suficiência de conteúdo} para responder integralmente ao pedido e inspecionar a \textbf{consistência da união} entre as tarefas executadas em janelas isoladas, buscando contradições sobre o mesmo objeto, erros identificáveis subjacentes a uma escolha, igualdades indevidas ou correspondências ausentes com as alternativas. Em caso de aprovação, o conjunto exato de resultados vigentes e aprendizados avaliados é congelado em um \textbf{registro consolidado imutável} que servirá de base única para a resposta final; em caso de reprovação, o fluxo aciona a etapa C.2 com o diagnóstico das pendências.
 
-A validação global é efetuada ao associar os resultados consolidados com os critérios de A.1 sob as diretrizes do Template~C.1. O modelo avalia individualmente as condições e emite um veredito estruturado (aprovado ou reprovado), apontando as eventuais pendências. A dinâmica de controle global é formalizada na expressão~(\ref{eq:fluxo_c1}):
+\subsubsection{Planejamento adicional e revisão corretiva (C.2)}
+\label{subsec:RespostaC2}
 
-\begin{multline} \label{eq:fluxo_c1}
-\text{\textit{Resultados Armazenados}} \\
-+ \text{\textit{Critérios Gerais (A.1)}} + \text{\textit{Template C.1}} \\
-\longrightarrow \text{\textit{Decisão (Aprovado / Reprovado)}}
-\end{multline}
+Quando a verificação global reprova o conjunto de resultados, C.2 elabora tarefas complementares ou \textbf{tarefas revisoras} para sanar as lacunas e contradições identificadas. Para conter o crescimento de contexto e manter alinhamento ao pedido original, C.2 recebe a pergunta original, os critérios gerais não atendidos, o diagnóstico de C.1, resumos compactos dos resultados armazenados (enunciado e conclusão de cada tarefa, em vez dos desenvolvimentos integrais), o histórico de revisões (incluindo resultados suspensos aguardando revalidação) e a memória de aprendizados.
 
-Nesta formulação global, ``Resultados Armazenados'' refere-se ao conjunto de respostas das tarefas que foram homologadas individualmente, ``Critérios Gerais (A.1)'' denota as diretrizes gerais de aceitação mapeadas no Resultado Fase~A.1, e ``Template~C.1'' é o prompt estruturado de validação global que orienta o modelo a tomar a ``Decisão (Aprovado / Reprovado)''. Em caso de conformidade de todas as diretrizes, o fluxo prossegue diretamente para a consolidação e resposta; caso contrário, é deflagrada a etapa de Planejamento Adicional.
+Além de planejar tarefas adicionais com dependências lógicas, C.2 pode designar tarefas revisoras explícitas para reinvestigar resultados já aprovados em B.1 e B.2, sem prejulgar qual conclusão anterior está incorreta. As novas tarefas ingressam na fila da macrofase B, sujeitas aos tetos globais de até \textbf{duas rodadas de planejamento adicional} e \textbf{doze tarefas acumuladas por sessão}, retornando obrigatoriamente à auditoria global em C.1 após concluídas.
 
 \begin{exemplo}
-\textbf{Cenário de aprovação.} Com os três resultados disponíveis ao término do loop, a avaliação contra os critérios gerais de A.1 produz:
-
-\saidaLLM
-
-\begin{quote}
-Resultados disponíveis:
-\begin{itemize}
-  \item Tarefa~1: ``Entre as alternativas (2, 4, 6), somente o número 2 é primo. Um número primo é aquele divisível exclusivamente por 1 e por ele mesmo. O número 4 possui divisores adicionais (1, 2 e 4) e o 6 também (1, 2, 3 e 6), portanto nenhum dos dois é primo. Resultado: [2].''
-  \item Tarefa~2: ``Entre as alternativas (2, 4, 6), todos os três números são pares, pois cada um deles é divisível por 2 sem deixar resto (2÷2=1, 4÷2=2, 6÷2=3). Resultado: [2, 4, 6].''
-  \item Tarefa~3: ``Os números estritamente maiores que 2 entre as alternativas são 4 e 6. O número 2 não satisfaz essa condição pois 2~>~2 é falso. Resultado: [4, 6].''
-\end{itemize}
-
-Avaliação dos critérios gerais:
-\begin{itemize}
-  \item ``A pergunta deve ser respondida em Português do Brasil.'' \\ \textit{Atendível}: todos os resultados estão em português.
-  \item ``Responda somente a alternativa, sem explicações adicionais.'' \\ \textit{Atendível}: os dados disponíveis permitem identificar a alternativa correta.
-  \item ``O valor encontrado deve corresponder a uma das alternativas.'' \\ \textit{Atendível}: primo $\cap$ par $\cap$ maior que 2 = $\varnothing$, o que corresponde à alternativa D.
-\end{itemize}
-Decisão: \textbf{Aprovado}.
-\end{quote}
-
-O fluxo avança para a construção da resposta final.
-
-\bigskip
-\textbf{Cenário de reprovação.} Considere uma variação em que os critérios gerais incluam: ``A resposta deve ser sustentada por uma verificação explícita de qual conjunto de alternativas satisfaz simultaneamente todas as condições enunciadas.'' Os três resultados cobrem cada condição individualmente, mas nenhuma tarefa realizou a análise de interseção.
-
-\saidaLLM
-
-\begin{quote}
-\begin{itemize}
-  \item ``Verificação explícita da interseção dos conjuntos.'' \\ \textbf{Não atendido}: nenhuma tarefa realizou a verificação combinada das três condições.
-\end{itemize}
-Decisão: \textbf{Reprovado}.
-\end{quote}
-
-O fluxo avança para o Planejamento Adicional.
+\textbf{Exemplo (C.2 --- cenário hipotético de reprovação em C.1).} Suponha que A.3 aprove um plano com apenas T1 (primos), T2 (pares) e T3 (maiores que 2), deixando a integração entre os três conjuntos em aberto. Ao avaliar os resultados vigentes em C.1, a verificação global reprovaria o conjunto por não haver determinação explícita da interseção das condições. Acionada, a etapa C.2 criaria então uma tarefa complementar --- \textbf{T4} (dependente de T1, T2 e T3): \textit{``A partir dos conjuntos já identificados (primos: $\{2\}$; pares: $\{2, 4, 6\}$; maiores que 2: $\{4, 6\}$), determinar quais números satisfazem simultaneamente as três condições e associar o resultado às alternativas A--D, com justificativa.''} --- acompanhada de critérios individuais próprios. Essa nova tarefa retorna à Execução em Loop, é resolvida em janela limpa com os aprendizados de T1--T3 (obtendo interseção vazia, alternativa D) e, após aprovação em B.2, devolve o fluxo a C.1, que agora aprova o conjunto completo e libera a síntese final em C.3.
 \end{exemplo}
 
+\subsubsection{Síntese fiel da resposta final (C.3)}
+\label{subsec:RespostaC3}
 
-% ————————————————————————
-\subsubsection{Planejamento Adicional} \label{subsec:RespostaC2}
+Aprovado o conjunto em C.1, a etapa C.3 redige a resposta final ao usuário a partir do registro consolidado imutável aprovado em C.1 e dos critérios gerais de A.1. Na redação, os aprendizados pontuais do registro servem apenas para conferir a grafia dos identificadores e das alternativas do enunciado.
 
-Quando os critérios gerais não são atendidos, o Planejamento Adicional funciona como uma extensão da fase~A.2: identifica as lacunas específicas nos resultados disponíveis e cria novas tarefas individuais para supri-las. Diferentemente do planejamento inicial, que parte da pergunta do usuário sem qualquer contexto de execução, o Planejamento Adicional tem acesso ao conjunto de resultados já produzidos e ao mapeamento preciso dos critérios que ainda não foram satisfeitos. Essa informação torna as novas tarefas mais pontuais e direcionadas, evitando retrabalho sobre o que já foi verificado. As novas tarefas são adicionadas à fila de execução e o fluxo retorna à etapa~B.1, agora com o contexto dos aprendizados acumulados de todas as tarefas anteriores disponível.
-
-O planejamento adicional atua de forma cirúrgica para suprir as lacunas apontadas pela verificação global. Ao conjugar os critérios não satisfeitos e as saídas previamente geradas com o Template~C.2, o modelo é induzido a planejar novos subproblemas independentes capazes de complementar o conteúdo em falta. Esse processo de expansão do escopo é delineado na expressão~(\ref{eq:fluxo_c2}):
-
-\begin{multline} \label{eq:fluxo_c2}
-\text{\textit{Critérios Não Atendidos}} \\
-+ \text{\textit{Resultados Armazenados}} + \text{\textit{Template C.2}} \\
-\longrightarrow \text{\textit{Novas Tarefas}}
-\end{multline}
-
-Nesta expressão, ``Critérios Não Atendidos'' são os critérios gerais identificados como não satisfeitos na etapa anterior, ``Resultados Armazenados'' são as respostas aprovadas de todas as tarefas já concluídas, e ``Template~C.2'' é o prompt fixo de instrução descrito acima que direciona o modelo a produzir as ``Novas Tarefas''. As novas tarefas, estruturadas com critérios individuais de aceite próprios, são inseridas no topo da fila e processadas no ciclo de Execução em Loop, garantindo que o planejamento convirja para o aceite global.
+A síntese veda a introdução de qualquer novo raciocínio analítico e incorpora um \textbf{protocolo interno de checagem de fidelidade em sete pontos}: (1) cobertura integral de cada parte do pedido sobre conteúdo aprovado; (2) preservação fiel de sentido, sinais, unidades, condições e qualificadores; (3) distinção transparente entre valor calculado e escolha aprovada por aproximação ou melhor ajuste; (4) correspondência literal exata de identificadores frente às anotações do enunciado; (5) respeito à fronteira entre conferência literal e seleção analítica (proibindo novas decisões); (6) coerência entre eventual justificativa apresentada e a conclusão final; e (7) revisão final de todos os identificadores escritos e do formato exigido pelo usuário ou protocolo de avaliação.
 
 \begin{exemplo}
-A partir da reprovação identificada no cenário anterior, o modelo produziria novas tarefas como a seguinte.
-
-\saidaLLM
-
-\begin{quote}
-\textbf{Tarefa 4}
-\begin{itemize}
-  \item Tarefa: ``Dadas as listas já identificadas — primos: [2]; pares: [2, 4, 6]; maiores que 2: [4, 6] —, determine quais números aparecem simultaneamente nas três listas.''
-  \item Critérios de aceite:
-  \begin{itemize}
-    \item ``Deve retornar o resultado da interseção das três listas, podendo ser um conjunto vazio.''
-    \item ``Deve apresentar justificativa explicitando a presença ou ausência de cada candidato em cada lista.''
-    \item ``A resposta não deve construir a resposta final ao usuário.''
-  \end{itemize}
-\end{itemize}
-\end{quote}
-
-Essa nova tarefa é enviada à Execução em Loop. Com os aprendizados de T1, T2 e T3 injetados no contexto, o modelo executa a Tarefa~4.
-
-\saidaLLM
-
-\begin{quote}
-``Verificando a interseção: primos [2] $\cap$ pares [2, 4, 6] $\cap$ maiores que 2 [4, 6]. O número 2 está em \{primos\} e \{pares\}, mas não em \{maiores que 2\} (pois $2 > 2$ é falso). Os números 4 e 6 estão em \{pares\} e \{maiores que 2\}, mas não em \{primos\}. Resultado da interseção: $\{\}$ (conjunto vazio — nenhum número satisfaz simultaneamente as três condições).''
-\end{quote}
-
-Após a aprovação da Tarefa~4, o fluxo retorna à compilação dos resultados para nova verificação. Desta vez, com quatro resultados disponíveis, todos os critérios gerais são atendidos e o fluxo avança para a construção da resposta final.
+\textbf{Exemplo (C.3).} Com as quatro tarefas aprovadas em C.1, o registro consolidado estabelece que a interseção dos conjuntos é vazia e corresponde à opção de negação das alternativas numéricas. Após conferir o identificador literal registrado no enunciado (\textit{D) Nenhuma das anteriores}), C.3 apresenta \textbf{D) Nenhuma das anteriores} no formato solicitado, encerrando a execução sem expor etapas internas do \textit{harness}.
 \end{exemplo}
 
-O mecanismo de Planejamento Adicional pode ocorrer mais de uma vez caso as novas tarefas criadas ainda não sejam suficientes para satisfazer todos os critérios gerais. A cada retorno à compilação, o conjunto de resultados disponíveis é maior, convergindo progressivamente para a completude.
+\subsection{Políticas Operacionais e Mecanismos de Contenção}
+\label{subsec:politicas_operacionais}
 
+Para viabilizar a execução controlada e reproduzível do fluxo acima, três políticas operacionais se aplicam às macrofases.
 
-% ————————————————————————
-\subsubsection{Construção da resposta final} \label{subsec:RespostaC3}
-
-Com todos os critérios gerais satisfeitos, o modelo compõe a resposta final ao usuário. Essa etapa não realiza um novo raciocínio analítico sobre o problema: seu objetivo é exclusivamente organizar e apresentar os resultados já produzidos no formato e idioma definidos pelos critérios gerais (Resultado Fase~A.1). A distinção entre esta etapa e as anteriores é deliberada: ao separar o raciocínio analítico, realizado de forma incremental e verificada durante a Execução em Loop, da síntese da resposta final, reduz-se o risco de que a fase de apresentação introduza inferências não verificadas ou contradiga os resultados produzidos.
-
-A síntese final é operacionalizada ao mesclar os resultados consolidados e os critérios gerais com as diretrizes do Template~C.3, que proíbe terminantemente a inserção de novos fatos ou especulações que não estejam fundamentados na base de conhecimento gerada pelas tarefas. A relação operacional é expressa na expressão~(\ref{eq:fluxo_c3}):
-
-\begin{multline} \label{eq:fluxo_c3}
-\text{\textit{Resultados Compilados}} \\
-+ \text{\textit{Critérios Gerais (A.1)}} + \text{\textit{Template C.3}} \\
-\longrightarrow \text{\textit{Resposta Final}}
-\end{multline}
-
-Nessa expressão, ``Resultados Compilados'' são as respostas aprovadas de todas as tarefas resolvidas e acumuladas, ``Critérios Gerais (A.1)'' são os critérios gerais definidos no Resultado Fase~A.1, e ``Template~C.3'' é o prompt fixo de instrução que orienta a compilação e formatação para produzir a ``Resposta Final''. Esta resposta compilada é finalmente entregue ao usuário, concluindo todo o ciclo do harness de IA.
-
-\begin{exemplo}
-Em ambos os cenários (aprovação direta com três tarefas ou com Planejamento Adicional em quatro tarefas), os resultados indicam que primo $\cap$ par $\cap$ maior que 2 = $\varnothing$. Respeitando os critérios gerais, a resposta final produzida é:
-
-\saidaLLM
-
-\begin{quote}
-\textbf{D) Nenhuma das anteriores}
-\end{quote}
-
-Essa resposta é então retornada ao usuário, encerrando o fluxo.
-\end{exemplo}
-
-
-% -------------------------------------------------
-\section{Métodologia de avaliação}
-
-A métodologia de avaliação visa mensurar o impacto do \textit{harness} proposto na acurácia de modelos de linguagem em tarefas de raciocínio geral, comparando sistematicamente a inferência direta com a inferência orquestrada. Para essa validação, os experimentos são conduzidos com três modelos da família Llama~3.1, nas variantes de 8B, 70B e 405B parâmetros, escolhidos por representarem uma progressão controlada de escala computacional dentro de uma mesma arquitetura base. Essa escolha permite isolar o efeito da orquestração do efeito da escala, avaliando se os ganhos introduzidos pelo \textit{harness} se manifestam de forma consistente independentemente do tamanho do modelo.
-
-Para cada variante, são comparadas duas configurações de inferência: (i) uma chamada direta ao modelo, na qual toda a resposta é produzida em uma única etapa de inferência sem qualquer processamento auxiliar; e (ii) a mesma inferência mediada pelo \textit{harness} proposto, que aplica o fluxo completo de Planejamento, Execução em Loop e Criação da Resposta Final descrito na seção de metodologia, sem o uso de ferramentas externas. O desempenho é mensurado por meio de questões amostradas das bases MMLU~\cite{hendrycks2021measuring} e GPQA~\cite{rein2023gpqa}, escolhidas por seu elevado rigor acadêmico e por serem amplamente adotadas como referência na literatura de avaliação de LLMs. A métrica principal é a acurácia, obtida pela correspondência estrita entre a alternativa selecionada pelo sistema e o gabarito oficial.
-
-Para contextualizar os resultados obtidos em relação ao estado da arte, os valores de acurácia dos modelos Llama~3.1 nas duas configurações são comparados com os resultados de inferência direta já publicados para Claude Sonnet~4.6 e GPT~5.4 nos mesmos \textit{datasets}. Esses modelos comerciais não são submetidos ao \textit{harness} proposto: sua função é exclusivamente estabelecer um ponto de referência de mercado que permita situar o desempenho alcançado pela abordagem proposta em relação a sistemas modernos de grande escala.
-
-% -------------------------------------------------
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Isolamento de contexto e padronização instrucional em inglês.} Toda transição entre subetapas (A.1 a C.3), toda troca de tarefa e toda retentativa após reprovação abrem uma janela de conversação limpa (\textit{Fresh Context}), descartando o histórico bruto anterior. A única exceção controlada ocorre na recuperação imediata de saída estruturalmente malformada na mesma janela da invocação que gerou a saída. As instruções internas das dez etapas foram padronizadas em \textbf{inglês}, com base nos trabalhos de \textcite{shi2023multilingualcot} e \textcite{liu2025contentformat} sobre idioma e formato de entrada. As etapas A.1 e C.3 preservam o idioma original do usuário na resposta final.
+\item \textbf{Contrato estruturado de saída e recuperação de defeitos.} Para que transições, dependências, revisões e decisões de aprovação sejam processadas de forma determinística, todas as etapas que invocam o modelo exigem saída estruturada em JSON. A validação aplica um reparo sintático estritamente conservador (limitado a delimitadores finais ausentes quando não há truncamento de geração, sem jamais fabricar campos ou alterar vereditos), verifica integridade de esquema, referências e coerência lógica entre decisão e critérios, e classifica eventuais recusas em erro sintático, violação de contrato ou truncamento --- acionando até \textbf{duas chamadas corretivas} na mesma janela com temperatura $1{,}0$.
+\item \textbf{Limites operacionais, temperatura dinâmica e política \textit{fail-closed}.} O \textit{harness} encerra a sessão sem entregar resposta final quando um limite impede o avanço da execução ou quando se esgotam as tentativas de recuperação estrutural. A Tabela~\ref{tab:limites_operacionais} apresenta os limites e o escalonamento de temperatura nas retentativas. Na configuração avaliada, o teto de saída de cada chamada é limitado pelo saldo do orçamento global de \textit{tokens} e pela reserva para C.3. O limite temporal é verificado entre chamadas.
+\end{enumerate}
 
 \begin{table*}[tb]
   \centering
-  \caption{Cronograma das atividades do projeto.}
-  \label{tab:cronograma}
-  \renewcommand{\arraystretch}{1.2}
-  \setlength{\tabcolsep}{4pt}
-  \resizebox{\textwidth}{!}{%
-  \begin{tabular}{|>{\columncolor{gray!15}}p{6.7cm}|*{10}{>{\centering\arraybackslash}p{0.72cm}|}}
-    \hline
-    \rowcolor{azulFEI!20}
-    \textbf{Atividade} & \textbf{fev} & \textbf{mar} & \textbf{abr} & \textbf{mai} & \textbf{jun} & \textbf{jul} & \textbf{ago} & \textbf{set} & \textbf{out} & \textbf{nov} \\
-    \hline
-    Revisão bibliográfica e refinamento da proposta & X & X & X & X &  &  &  &  &  &  \\
-    \hline
-    Definição da arquitetura &  & X & X & X & X &  &  &  &  &  \\
-    \hline
-    Desenvolvimento do Paper &  & X & X & X & X & X & X & X & X & X \\
-    \hline
-    Implementação prática do código &  &  &  & X & X & X & X & X & X &  \\
-    \hline
-    Análise final &  &  &  &  &  &  &  &  & X & X \\
-    \hline
-  \end{tabular}%
-  }
+  \caption{Mecanismos de contenção operacional e política de temperatura do \textit{harness}.}
+  \label{tab:limites_operacionais}
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.31\textwidth}>{\RaggedRight\arraybackslash}p{0.45\textwidth}@{}}
+    \toprule
+    \textbf{Dimensão} & \textbf{Mecanismo / Condição Operacional} & \textbf{Limite ou Política Adotada} \\
+    \midrule
+    \textbf{Contenção de ciclos} & Planos candidatos em Planejamento (A.2 $\leftrightarrow$ A.3) & Máximo de \textbf{5} planos candidatos por sessão. \\
+    \addlinespace
+    \textbf{Contenção de ciclos} & Tentativas por tarefa na Execução (B.1 $\leftrightarrow$ B.2) & Máximo de \textbf{5} tentativas de resolução por tarefa. \\
+    \addlinespace
+    \textbf{Contenção de ciclos} & Rodadas de planejamento adicional (C.2) & Máximo de \textbf{2} rodadas complementares por sessão. \\
+    \addlinespace
+    \textbf{Contenção de escopo} & Tarefas acumuladas na sessão & Teto de \textbf{12} tarefas (incluindo tarefas adicionais e revisoras). \\
+    \addlinespace
+    \textbf{Contenção de recursos} & Invocações totais ao modelo de linguagem & Teto de \textbf{60} chamadas por sessão. \\
+    \addlinespace
+    \textbf{Contenção de recursos} & Reserva de orçamento para síntese final (C.3) & Reserva mínima de \textbf{4.000} \textit{tokens} dentro do teto global da sessão. \\
+    \addlinespace
+    \textbf{Contenção temporal} & Tempo máximo por sessão & Limite nominal de \textbf{600 s}, verificado nas transições entre chamadas. \\
+    \addlinespace
+    \textbf{Recuperação estrutural} & Retentativas por saída malformada ou fora de contrato & Até \textbf{2} chamadas corretivas na mesma janela por invocação recusada. \\
+    \addlinespace
+    \textbf{Política de temperatura} & Etapas regulares, incluindo o primeiro candidato de A.2, a primeira tentativa em B.1 e todos os verificadores & Temperatura base da sessão ($0{,}0$ nos experimentos). \\
+    \addlinespace
+    \textbf{Política de temperatura} & Revisão semântica de plano em A.2 após reprovação de A.3 & Temperatura de \textbf{$0{,}5$} no segundo candidato e de \textbf{$1{,}0$} do terceiro ao quinto. \\
+    \addlinespace
+    \textbf{Política de temperatura} & Retentativa de tarefa em B.1 após reprovação de B.2 e recuperação de formato & Temperatura elevada (\textbf{$1{,}0$}), retornando à temperatura base na etapa seguinte. \\
+    \addlinespace
+    \textbf{Política de encerramento} & Avanço bloqueado por limite ou esgotamento da recuperação & \textit{Fail-closed}. Encerramento explícito sem entrega de resposta final. \\
+    \bottomrule
+  \end{tabular}
 \end{table*}
 
+\section{Configuração dos experimentos}
+\label{sec:avaliacao}
 
+A avaliação experimental foi delineada para mensurar de maneira objetiva e reproduzível o impacto do \textit{Ralph Wiggum Loop} adaptado frente à inferência direta em etapa única, abrangendo múltiplos domínios do conhecimento, níveis de dificuldade analítica e idiomas, sem acesso a ferramentas externas, executores de código ou bases de busca. O protocolo estabelece uma comparação \textbf{pareada e controlada}, na qual exatamente as mesmas questões são submetidas tanto à inferência direta quanto à inferência orquestrada, formando pares diretamente comparáveis, sobre três conjuntos de questões de múltipla escolha, cujo gabarito fechado permite aferição determinística. A avaliação considera acurácia em avaliação completa e em pares sem falha, significância estatística pareada, custo computacional, latência e confiabilidade operacional.
 
-\printbibliography
+\subsection{Modelo Base, Configuração de Inferência e Braços Experimentais}
+
+Todas as baterias experimentais empregaram um único modelo de linguagem base, o \textbf{DeepSeek-V4-Flash-0731}, da \textcite{deepseek2026v4flash0731}, acessado por meio de interface padronizada de inferência. Com o propósito de isolar o efeito da orquestração externa provida pelo \textit{harness} e evitar sobreposição com cadeias internas de raciocínio treinadas nativamente no modelo, o modo nativo de raciocínio (\textit{thinking}) foi mantido \textbf{explicitamente desativado} em todas as requisições de ambos os fluxos.
+
+Os dois fluxos usaram a mesma temperatura base e o mesmo teto configurado de \textit{tokens}. O \textit{harness} também seguiu os limites operacionais abaixo.
+\begin{itemize}
+\item \textbf{Temperatura base da sessão.} A inferência direta e as chamadas regulares do \textit{harness} usaram temperatura $0{,}0$. A Tabela~\ref{tab:limites_operacionais} especifica as temperaturas nas retentativas.
+\item \textbf{Teto de \textit{tokens}.} O valor configurado foi de 1.000.000 de \textit{tokens}. Na inferência direta, o teto foi usado para a chamada única. No \textit{harness}, o orçamento foi compartilhado pelas chamadas da sessão.
+\item \textbf{Limites operacionais do \textit{harness}.} Foi usada a configuração da Tabela~\ref{tab:limites_operacionais}.
+\end{itemize}
+
+Para cada questão, ambos os braços receberam exatamente o mesmo enunciado, as mesmas alternativas na mesma ordenação e as mesmas instruções de resposta do protocolo do conjunto de dados, sem acesso a metadados de disciplina ou gabaritos.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Inferência direta (\textit{baseline zero-shot}).} O modelo recebe o enunciado e a instrução do \textit{benchmark} em uma única chamada. O protocolo permite justificar a escolha no texto livre. No GPQA, a instrução solicita que o modelo raciocine antes de indicar a alternativa, como no \textit{Chain-of-Thought zero-shot} de \textcite{kojima2022large}.
+\item \textbf{Inferência orquestrada (\textit{Ralph Wiggum Loop} adaptado).} O \textit{harness} executa as macrofases A, B e C da Seção~\ref{sec:metodologia}. O avaliador recebe a resposta final produzida em C.3 ou o diagnóstico da falha operacional.
+\end{enumerate}
+
+\subsection{Conjuntos de Dados, Amostragem e Protocolos}
+
+O desenho experimental incluiu 753 questões distribuídas nos três conjuntos da Tabela~\ref{tab:benchmarks}, que descreve a proveniência, o protocolo e a composição da amostra.
+
+\begin{table*}[tb]
+  \centering
+  \caption{Proveniência, protocolo e composição dos conjuntos de avaliação.}
+  \label{tab:benchmarks}
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{0.14\textwidth}>{\RaggedRight\arraybackslash}p{0.20\textwidth}>{\RaggedRight\arraybackslash}p{0.27\textwidth}>{\RaggedRight\arraybackslash}p{0.31\textwidth}@{}}
+    \toprule
+    \textbf{Conjunto de dados} & \textbf{Origem} & \textbf{Protocolo e idioma} & \textbf{Composição e amostragem} \\
+    \midrule
+    \textbf{Vestibulares brasileiros} & \textit{Corpus} próprio auditado a partir de 12 provas e 12 gabaritos oficiais do \textcite{inepProvasEnem}, da \textcite{fuvestProvas2024}, do \textcite{itaProvasAnteriores} e da \textcite{comvestProvas2025}. & Generativo \textit{zero-shot}, quatro ou cinco alternativas, português do Brasil, linha final \texttt{RESPOSTA\_FINAL:~LETRA}. & 270 questões. Física (50), Matemática (50), Química (50), Biologia (30), História (30), Geografia (30) e Filosofia/Sociologia (30). ENEM 2020--2025 (204), ITA 2024--2025 (43), UNICAMP 2025 (16) e FUVEST 2024 (7). \\
+    \addlinespace
+    \textbf{MMLU} & Partição de teste do \textit{Massive Multitask Language Understanding}, de \textcite{hendrycks2021measuring}. & Generativo \textit{zero-shot}, quatro alternativas (A--D), inglês, linha final \texttt{FINAL\_ANSWER:~LETTER}. & 285 questões de 14.042, com sorteio de cinco itens sem reposição em cada uma das 57 disciplinas e semente fixa. \\
+    \addlinespace
+    \textbf{GPQA Diamond} & Subconjunto \textit{Diamond} do \textit{Graduate-Level Google-Proof Q\&A}, de \textcite{rein2023gpqa}. & Generativo \textit{zero-shot}, quatro alternativas (A--D), inglês, instrução de raciocínio prévio e linha final \texttt{FINAL\_ANSWER:~LETTER}. & 198 questões de nível de pós-graduação. Química (93), Física (86) e Biologia (19). As alternativas foram permutadas com semente fixa. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+A composição dos três conjuntos responde a objetivos complementares. O \textit{corpus} auditado de \textbf{Vestibulares brasileiros} permite avaliar o \textit{harness} em Português do Brasil, testando a coerência da mediação entre instruções internas em inglês e resposta final em português, e cobre um gradiente acentuado de demanda cognitiva, desde itens predominantemente interpretativos e contextuais (ENEM) até problemas técnico-matemáticos de alta densidade (ITA e UNICAMP), excluindo-se previamente quaisquer questões oficialmente anuladas. O \textbf{MMLU}, de \textcite{hendrycks2021measuring}, amplia a diversidade disciplinar para 57 áreas do conhecimento (incluindo humanidades, direito, ciências sociais, saúde e exatas), frequentemente envolvendo evocação conceitual e questões curtas. Por fim, o \textbf{GPQA Diamond}, de \textcite{rein2023gpqa}, concentra problemas científicos avançados de múltiplos passos, desenhados para resistir a consultas triviais e atalhos superficiais. Ressalta-se que o protocolo generativo \textit{zero-shot} empregado no MMLU e no GPQA difere de avaliações baseadas em probabilidades de \textit{log-tokens} ou regimes \textit{few-shot} comuns em placares públicos. O protocolo foi definido para a comparação pareada interna entre os dois fluxos.
+
+\subsection{Critério de Correção, Métricas e Análise Estatística}
+
+A extração da alternativa escolhida é determinística. O avaliador procura um único marcador padronizado na última linha da resposta. Na ausência de marcador, aceita uma resposta composta somente por uma letra válida ou pela letra seguida do texto integral da alternativa. O avaliador confronta a alternativa selecionada com o gabarito oficial. Respostas ambíguas, identificadores inexistentes, erros de comunicação com a API, esgotamentos de recuperação estrutural e interrupções pelos limites de contenção do \textit{harness} são classificados como \textbf{falhas operacionais}.
+
+O protocolo calcula a acurácia em dois conjuntos de pares para analisar o desempenho ponta a ponta e a qualidade das respostas válidas.
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Avaliação completa (ponta a ponta).} Inclui todas as questões com execução pareada disponível, contabilizando toda falha operacional como resposta incorreta. Reflete o desempenho efetivamente entregue ao usuário final.
+\item \textbf{Avaliação condicional em pares sem falha.} Restringe a análise pareada às questões em que \textbf{ambos} os fluxos concluíram sem falha operacional nem erro de formato de resposta. Como o filtro exclui pares em função do comportamento dos métodos, trata-se de uma análise condicional que isola a qualidade comparativa das respostas válidas, sem equivaler automaticamente ao desempenho projetado caso todas as falhas fossem eliminadas.
+\end{enumerate}
+
+As métricas e análises são calculadas sobre os pares definidos por esses dois critérios.
+\begin{itemize}
+\item \textbf{Desempenho e incerteza.} Acurácia com intervalos de confiança de 95\% pelo método de \textcite{wilson1927inference}, diferença pareada em pontos percentuais ($\Delta$, definida como orquestrada menos direta), saldo líquido de acertos, contagem de \textbf{resgates} (direta erra e orquestrada acerta) e \textbf{regressões} (direta acerta e orquestrada erra), acompanhados das respectivas taxas de recuperação e regressão (com seus denominadores distintos explicitados).
+\item \textbf{Inferência estatística pareada.} Teste exato bilateral de \textcite{mcnemar1947sampling} sobre os pares discordantes ($\alpha = 0{,}05$), adequado à comparação de dois métodos sobre exatamente as mesmas instâncias. Nas análises estratificadas de múltiplos subgrupos, os valores-$p$ são tratados explicitamente como exploratórios, mencionando-se quando aplicável o ajuste para múltiplas comparações de \textcite{holm1979sequential}.
+\item \textbf{Custo computacional e latência.} Consumo total, média, desvio-padrão, mediana e intervalo interquartil (IQR) de \textit{tokens} (entrada e saída), multiplicador de \textit{tokens} entre os fluxos (tanto pela razão das medianas por bateria quanto pela razão das somas nos pares sem falha), \textit{tokens} adicionais por acerto líquido, latência média e mediana por questão, número médio de chamadas ao modelo e perfil de consumo por etapa (A.1 a C.3).
+\item \textbf{Análise estratificada e diagnóstico qualitativo.} Segmentação por regime de complexidade analítica, áreas do conhecimento (preservando a taxonomia original dos conjuntos e apresentando o reagrupamento complementar em exatas e tecnologia, biológicas e saúde, humanas e sociais e geral/interdisciplinar), bancas/disciplinas, quartis de \textit{tokens} da inferência direta (como indicador aproximado e independente de esforço de raciocínio) e variáveis internas de controle do \textit{harness} (incidência de reprovações em A.3 e B.2), complementada por inspeção qualitativa integral dos rastros das sessões de resgate, regressão e falha.
+\end{itemize}
+
+\section{Referências}
+\printbibliography[heading=none]
 
 \end{document}
