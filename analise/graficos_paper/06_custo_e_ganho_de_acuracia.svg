@@ -46,7 +46,7 @@ L 81.065739 87.12
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #62717f" x="81.065739" y="324.697891" transform="rotate(-0 81.065739 324.697891)">60×</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #62717f" x="81.065739" y="324.697891" transform="rotate(-0 81.065739 324.697891)">60×</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -57,7 +57,7 @@ L 161.64313 87.12
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #62717f" x="161.64313" y="324.697891" transform="rotate(-0 161.64313 324.697891)">80×</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #62717f" x="161.64313" y="324.697891" transform="rotate(-0 161.64313 324.697891)">80×</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -68,7 +68,7 @@ L 242.220522 87.12
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #62717f" x="242.220522" y="324.697891" transform="rotate(-0 242.220522 324.697891)">100×</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #62717f" x="242.220522" y="324.697891" transform="rotate(-0 242.220522 324.697891)">100×</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -79,7 +79,7 @@ L 322.797913 87.12
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #62717f" x="322.797913" y="324.697891" transform="rotate(-0 322.797913 324.697891)">120×</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #62717f" x="322.797913" y="324.697891" transform="rotate(-0 322.797913 324.697891)">120×</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -90,7 +90,7 @@ L 403.375304 87.12
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #62717f" x="403.375304" y="324.697891" transform="rotate(-0 403.375304 324.697891)">140×</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #62717f" x="403.375304" y="324.697891" transform="rotate(-0 403.375304 324.697891)">140×</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -101,11 +101,11 @@ L 483.952696 87.12
      </g>
      <g id="line2d_12"/>
      <g id="text_6">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #62717f" x="483.952696" y="324.697891" transform="rotate(-0 483.952696 324.697891)">160×</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #62717f" x="483.952696" y="324.697891" transform="rotate(-0 483.952696 324.697891)">160×</text>
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #263441" x="304.668" y="343.698594" transform="rotate(-0 304.668 343.698594)">Tokens Ralph / tokens simples</text>
+     <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #263441" x="304.668" y="343.698594" transform="rotate(-0 304.668 343.698594)">Tokens Ralph / tokens simples</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -117,7 +117,7 @@ L 536.328 295.250233
      </g>
      <g id="line2d_14"/>
      <g id="text_8">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #263441" x="66.008" y="298.669178" transform="rotate(-0 66.008 298.669178)">−5</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: end; fill: #263441" x="66.008" y="298.669178" transform="rotate(-0 66.008 298.669178)">−5</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -128,7 +128,7 @@ L 536.328 243.217674
      </g>
      <g id="line2d_16"/>
      <g id="text_9">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #263441" x="66.008" y="246.63662" transform="rotate(-0 66.008 246.63662)">0</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: end; fill: #263441" x="66.008" y="246.63662" transform="rotate(-0 66.008 246.63662)">0</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -139,7 +139,7 @@ L 536.328 191.185116
      </g>
      <g id="line2d_18"/>
      <g id="text_10">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #263441" x="66.008" y="194.604062" transform="rotate(-0 66.008 194.604062)">5</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: end; fill: #263441" x="66.008" y="194.604062" transform="rotate(-0 66.008 194.604062)">5</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -150,7 +150,7 @@ L 536.328 139.152558
      </g>
      <g id="line2d_20"/>
      <g id="text_11">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #263441" x="66.008" y="142.571503" transform="rotate(-0 66.008 142.571503)">10</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: end; fill: #263441" x="66.008" y="142.571503" transform="rotate(-0 66.008 142.571503)">10</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -161,11 +161,11 @@ L 536.328 87.12
      </g>
      <g id="line2d_22"/>
      <g id="text_12">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #263441" x="66.008" y="90.538945" transform="rotate(-0 66.008 90.538945)">15</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: end; fill: #263441" x="66.008" y="90.538945" transform="rotate(-0 66.008 90.538945)">15</text>
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #263441" x="40.577922" y="198.99" transform="rotate(-90 40.577922 198.99)">Diferença de acurácia (p.p.)</text>
+     <text style="font-size: 9px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: middle; fill: #263441" x="40.577922" y="198.99" transform="rotate(-90 40.577922 198.99)">Diferença de acurácia (p.p.)</text>
     </g>
    </g>
    <g id="line2d_23">
@@ -199,8 +199,8 @@ L -3 -0
     </g>
    </g>
    <g id="text_14">
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #c47722" transform="translate(129.91332 153.850659)">GPQA Diamond · n=169</text>
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #c47722" transform="translate(154.587633 163.692261)">99,1×; +6,51 p.p.</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #c47722" transform="translate(129.91332 153.850659)">GPQA Diamond · n=169</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #c47722" transform="translate(154.587633 163.692261)">99,1×; +6,51 p.p.</text>
    </g>
    <g id="LineCollection_2">
     <path d="M 149.178369 246.361401 
@@ -218,8 +218,8 @@ L 149.178369 208.053912
     </g>
    </g>
    <g id="text_15">
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #c47722" transform="translate(54.644682 270.259176)">Vestibulares · n=260</text>
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #c47722" transform="translate(66.321994 280.100778)">76,9×; +1,54 p.p.</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #c47722" transform="translate(54.644682 270.259176)">Vestibulares · n=260</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #c47722" transform="translate(66.321994 280.100778)">76,9×; +1,54 p.p.</text>
    </g>
    <g id="LineCollection_3">
     <path d="M 406.578358 299.245413 
@@ -237,8 +237,8 @@ L 406.578358 231.472964
     </g>
    </g>
    <g id="text_16">
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #c47722" transform="translate(415.578358 276.410067)">MMLU · n=282</text>
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #c47722" transform="translate(415.578358 286.251669)">140,8×; -2,13 p.p.</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #c47722" transform="translate(415.578358 276.410067)">MMLU · n=282</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #c47722" transform="translate(415.578358 286.251669)">140,8×; -2,13 p.p.</text>
    </g>
    <g id="LineCollection_4">
     <path d="M 235.598076 252.444889 
@@ -261,8 +261,8 @@ L -3 -0
     </g>
    </g>
    <g id="text_17">
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #263441" transform="translate(246.598076 207.412551)">Global · n=711</text>
-    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; fill: #263441" transform="translate(246.598076 217.254152)">98,4×; +1,27 p.p.</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #263441" transform="translate(246.598076 207.412551)">Global · n=711</text>
+    <text style="font-size: 8.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #263441" transform="translate(246.598076 217.254152)">98,4×; +1,27 p.p.</text>
    </g>
    <g id="line2d_32">
     <path d="M 238.444008 175.482983 
@@ -330,14 +330,14 @@ z
    </g>
   </g>
   <g id="text_18">
-   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263441" x="19.656" y="27.029969" transform="rotate(-0 19.656 27.029969)">Mais computação não garante ganho de acurácia</text>
+   <text style="font-weight: 700; font-size: 13px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: start; fill: #263441" x="19.656" y="27.029969" transform="rotate(-0 19.656 27.029969)">Mais computação não garante ganho de acurácia</text>
   </g>
   <g id="text_19">
-   <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #62717f" x="19.656" y="43.672062" transform="rotate(-0 19.656 43.672062)">Pares sem falha; custo medido pela razão entre as somas de tokens.</text>
+   <text style="font-size: 8.3px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; text-anchor: start; fill: #62717f" x="19.656" y="43.672062" transform="rotate(-0 19.656 43.672062)">Pares sem falha; custo medido pela razão entre as somas de tokens.</text>
   </g>
   <g id="text_20">
-   <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #62717f" transform="translate(19.656 366.656063)">Barras verticais: IC95% aproximado da diferença pareada; não corrigido por multiplicidade.</text>
-   <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #62717f" transform="translate(19.656 377.89875)">Global agrega os três conjuntos. Comparação sem controle com orçamento equivalente.</text>
+   <text style="font-size: 7.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #62717f" transform="translate(19.656 366.656063)">Barras verticais: IC95% aproximado da diferença pareada; não corrigido por multiplicidade.</text>
+   <text style="font-size: 7.2px; font-family: 'Times New Roman', 'TeX Gyre Termes', serif; fill: #62717f" transform="translate(19.656 377.89875)">Global agrega os três conjuntos. Comparação sem controle com orçamento equivalente.</text>
   </g>
  </g>
  <defs>

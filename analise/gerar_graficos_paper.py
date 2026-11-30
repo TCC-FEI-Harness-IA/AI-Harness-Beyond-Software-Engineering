@@ -31,6 +31,7 @@ MUTED = "#62717F"
 GRID = "#E5E9ED"
 WRONG = "#8798A8"
 FAIL = "#BB5945"
+PAPER_FONT = ["Times New Roman", "TeX Gyre Termes", "serif"]
 FIGURES = []
 CHECKS = []
 
@@ -306,10 +307,11 @@ def main():
        for field in ["benchmark","area_reagrupada","materia","nivel"]}
     items=[("Global",a,b)]+[(name,g["benchmark"][0][key],g["benchmark"][1][key])
         for key,name in [("gpqa","GPQA Diamond"),("mmlu","MMLU"),("vestibular","Vestibulares")]]
-    comparison(items,"01_resultado_global_e_benchmarks","O resultado muda ao contabilizar as falhas",
-        "Diferença pareada de acurácia; os dois cenários usam amostras distintas.",(-6,11),
-        ["Global: com falhas, 87,75% → 85,73%; sem falhas, 88,19% → 89,45% (simples → Ralph).",
-         "McNemar exato global: p=0,1329 e p=0,3057. Diferenças globais não conclusivas a 5%."],global_band=True)
+    with plt.rc_context({"font.family": PAPER_FONT}):
+        comparison(items,"01_resultado_global_e_benchmarks","O resultado muda ao contabilizar as falhas",
+            "Diferença pareada de acurácia; os dois cenários usam amostras distintas.",(-6,11),
+            ["Global: com falhas, 87,75% → 85,73%; sem falhas, 88,19% → 89,45% (simples → Ralph).",
+             "McNemar exato global: p=0,1329 e p=0,3057. Diferenças globais não conclusivas a 5%."],global_band=True)
     areas=["Exatas e tecnologia","Biológicas e saúde","Humanas e sociais","Geral/interdisciplinar"]
     comparison([(key,g["area_reagrupada"][0][key],g["area_reagrupada"][1][key]) for key in areas],
         "02_areas_do_conhecimento","O ganho observado é maior em exatas",
@@ -340,8 +342,9 @@ def main():
          "Recortes pequenos são descritivos: UNICAMP, graduação e profissional ganham um acerto líquido."],
         height=7.0,separators=[5])
     logs=calc.load_logs(all_rows)
-    failures(all_rows,logs)
-    cost_figure(a,b,g["benchmark"][1])
+    with plt.rc_context({"font.family": PAPER_FONT}):
+        failures(all_rows,logs)
+        cost_figure(a,b,g["benchmark"][1])
     write_document()
     source_files=[p for p in protected if p.name in {"analise-benchmark-questoes_considera-erros.csv",
                  "analise-benchmark-questoes_desconsidera-erros.csv"} or p.suffix==".zip"]
