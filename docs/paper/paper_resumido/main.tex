@@ -1,0 +1,289 @@
+% !TeX program = xelatex
+\documentclass[a4paper,10pt, twocolumn]{article}
+\usepackage[a4paper,top=2cm,bottom=3cm,left=2cm,right=2cm,footskip=0.8cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \usepackage{mathptmx,helvet}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\fi
+\usepackage[brazilian]{babel}
+\usepackage{csquotes,microtype,tikz,booktabs}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}    % Para personalizar legendas, opcional
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}     % Para personalizar \section
+\usepackage[style=ieee, sorting=nty, language=portuguese]{biblatex}
+\definecolor{grayFEI}{HTML}{7F7F7F}
+\usepackage{indentfirst}  % Indenta o primeiro parágrafo
+\setlength{\parindent}{0.5cm}  % Aumenta a indentação para 2em (pode ser ajustado
+\titlespacing*{\section}{0pt}{*0}{0pt}
+\usepackage{ragged2e}
+
+
+%-------------------------- ESTILOS NÃO ALTERAR ------------------------------------------------%
+% Estilo para legendas de figura e tabela
+\captionsetup[figure]{
+  labelfont={color=azulFEI, bf, small, sf}, % "Figura" azul, negrito, Arial-like
+  textfont={small, sf},                    % Texto da legenda em Arial-like
+  font=footnotesize,                       % Tamanho aproximado de 9pt
+  labelsep=period,                         % "Figura 1." e não "Figura 1:"
+  name=Figura,                             % Tradução para "Figura"
+  justification=raggedright,              % Alinhado à esquerda
+  singlelinecheck=false                   % Garante alinhamento mesmo em uma linha
+}
+
+\captionsetup[table]{
+  labelfont={color=azulFEI, bf, small, sf},
+  textfont={small, sf},
+  font=footnotesize,
+  labelsep=period,
+  name=Tabela,
+  justification=raggedright,
+  singlelinecheck=false
+}
+
+% Formatação section e subsection
+\titleformat{\subsection}
+  {\color{grayFEI}\normalfont\sffamily\selectfont\itshape\fontsize{10}{12}\selectfont}
+  {\thesubsection.}{0.2em}{}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\titleformat{\section}
+  {\color{azulFEI}\normalfont\sffamily\selectfont\bfseries\fontsize{11}{13}\selectfont} % Fonte Helvetica, tamanho 11pt, negrito
+  {\thesection.}{0.2em}{}
+\renewcommand{\thesection}{\Roman{section}} 
+\titlespacing*{\section}
+{0pt}{10pt}{0pt}
+
+%Formatação Título
+\newcommand{\inovatitle}[1]{%
+  \noindent{\sffamily\bfseries\fontsize{18}{20}\selectfont\textcolor{azulFEI}{#1}\par}\vspace{12pt}
+}
+
+%Formatação Autores
+\newcommand{\autores}[1]{
+  \helvet{\fontsize{11}{13}\selectfont\textbf{\textit{#1}}}
+}
+\newcommand{\orientador}[1]{
+  \helvet{\fontsize{11}{13}\selectfont\textbf{\textit{#1}}}
+}
+\newcommand{\filiacao}[1]{
+  \helvet{\fontsize{10}{12}\selectfont{\textit{#1}}}
+}
+\newcommand{\email}[1]{
+  \helvet{\fontsize{10}{12}\selectfont{\textit{#1}}}
+}
+\newcommand{\resumo}[1]{%
+\vspace{15pt}
+  \noindent
+  {\helvet{\fontsize{12}{20}\selectfont\textbf{\textcolor{azulFEI}{Resumo:}}}} %
+  \justifying #1\par\smallskip %
+  \par
+}
+
+\newcommand{\keyword}[1]{
+  \noindent\helvet{\fontsize{12}{20}\selectfont\textbf{\textcolor{azulFEI}{Palavras-chaves:}}} #1  \par\vspace{12pt}
+}
+
+\renewcommand{\thetable}{\Roman{table}}
+
+
+% Define a cor azul específica (exemplo: azul FEI)
+\definecolor{azulFEI}{HTML}{0070C0} % substitua pelo código que quiser
+
+%Formatação Cabeçalho e rodapé
+\setlength{\headsep}{1cm}
+\newcommand{\helvet}[1]{{\sffamily\selectfont #1}}
+\pagestyle{fancy}
+\fancyhead{} % limpa cabeçalho
+\renewcommand{\headrulewidth}{0.3pt} % ← ATIVA a linha (espessura ajustável)
+\setlength\headheight{1.2cm}
+\lhead{\includegraphics[width=4.97cm, height=1cm]{logoinova.png}}
+\newcommand{\semester}{2º semestre/2026}
+\rhead{\helvet{\semester}}
+
+\fancyfoot{} % limpa rodapé
+\lfoot{
+  \sffamily\fontsize{8}{10}\selectfont
+  Anais dos Trabalhos de Conclusão de Curso do Centro Universitário FEI, São Bernardo do Campo – SP\\
+  \vspace{-4pt}\rule{\textwidth}{1pt} % ← linha abaixo do texto do rodapé
+}
+\rfoot{\sffamily\fontsize{8}{10}\selectfont \thepage}
+
+%-------------------------------- FIM ESTILOS ---------------------------------------------------%
+
+
+
+%Adicionar a bibliografia
+\addbibresource{referencias.bib}
+
+
+\begin{document}
+\setlength{\columnsep}{20pt}
+\raggedbottom
+\twocolumn[
+\begin{@twocolumnfalse}
+\raggedright
+\inovatitle{Um \textit{Harness} de IA para Resolução de Perguntas em Linguagem Natural: Adaptando o \textit{Ralph Wiggum Loop} Além do Desenvolvimento de \textit{Software}}
+
+\autores{Hugo Emílio Nomura, Pedro Henrique Correia de Oliveira,\\
+Pedro Henrique Satoru Lima Takahashi, Vitor Monteiro Vianna}\par
+\filiacao{Ciência da Computação -- Centro Universitário FEI, \textit{campus} São Paulo}\par
+\email{unifhnomura@fei.edu.br, unifpoliveira@fei.edu.br, unifptakahashi@fei.edu.br, unievvianna@fei.edu.br}\par\smallskip
+\orientador{Orientador: Charles Henrique Porto Ferreira}\par
+\filiacao{Departamento de Ciência da Computação, Centro Universitário FEI}\par
+\email{cferreira@fei.edu.br}\par
+
+\resumo{Segundo Lee et al.~\cite{lee2026metaharness}, modelos de linguagem de grande porte (LLMs) respondem melhor quando a inferência é conduzida por um \textit{harness}, o código que decide que informações armazenar, recuperar e apresentar ao modelo. Em execuções longas, porém, segundo Hong et al.~\cite{hong2025context}, o histórico acumulado no contexto degrada as respostas (\textit{context rot}). O \textit{Ralph Wiggum Loop}, criado para o desenvolvimento de \textit{software}, contorna esse problema ao quebrar o objetivo final em tarefas, cada uma em uma nova janela de contexto, onde é implementada, testada e corrigida em \textit{loop} até cumprir seus critérios de aceite. Este trabalho investiga se esses princípios funcionam em frentes generalistas, como responder perguntas. Para medir a melhora ou a piora do desempenho, a adaptação foi comparada à chamada direta ao mesmo modelo em 743 questões de múltipla escolha de \textit{benchmarks} (GPQA Diamond e MMLU) e de vestibulares brasileiros. Quando ambos deram resposta válida, a adaptação superou a direta em 6,51 pontos percentuais (p.p.)\ no GPQA e 10,26~p.p.\ no ITA, mas perdeu 2,13~p.p.\ no MMLU. Contando as falhas como erros, a acurácia global caiu 2,02~p.p.}
+\keyword{\textit{Large Language Models} (LLMs), \textit{Ralph Wiggum Loop}, \textit{Harness} de IA, Engenharia de \textit{Prompt}, Decaimento de Contexto (\textit{context rot}).}
+\end{@twocolumnfalse}
+]
+
+\section{Introdução}
+
+Modelos de linguagem de grande porte (\textit{Large Language Models}, LLMs) respondem ao \textit{prompt} em uma única inferência, o que limita seu desempenho em problemas de várias etapas. Por isso, parte dos avanços está na forma de conduzir a inferência: Wei et al.~\cite{wei2022chain} induzem passos intermediários de raciocínio, e Madaan et al.~\cite{madaan2023selfrefine} fazem o modelo revisar a própria resposta. Segundo Lee et al.~\cite{lee2026metaharness}, o desempenho depende também do \textit{harness}, o código que decide que informações armazenar, recuperar e apresentar ao modelo.
+
+Essas abordagens costumam manter todo o histórico da execução na mesma janela de contexto. Conforme ela cresce, as informações relevantes se dispersam e a qualidade das respostas cai, fenômeno que Hong et al.~\cite{hong2025context} chamam de \textit{context rot}.
+
+No desenvolvimento de \textit{software}, o \textit{Ralph Wiggum Loop}, proposto por Huntley~\cite{huntley}, trata esse problema com dois princípios. Ele divide uma solicitação, como \enquote{adicione a recuperação de senha}, em tarefas pequenas, cada uma iniciada em uma janela de contexto nova que recebe só os aprendizados das anteriores. Além disso, repete cada tarefa até que os testes e os critérios de aceite sejam atendidos. Sua formulação original, porém, depende de código, testes executáveis e controle de versão.
+
+Este trabalho busca responder à seguinte pergunta: \emph{é possível adaptar os princípios do Ralph Wiggum Loop para melhorar as respostas de um LLM fora da engenharia de software?} Para isso, propomos um \textit{harness} para perguntas em linguagem natural, no qual o próprio modelo define e verifica os critérios de aceite, e o comparamos a uma chamada direta ao mesmo modelo em questões de múltipla escolha, cujo gabarito torna a comparação objetiva.
+
+\section{Metodologia}
+
+O \textit{harness} mantém os dois princípios do \textit{Ralph Wiggum Loop}, mas as tarefas passam a ser etapas de raciocínio, e os testes executáveis dão lugar a critérios de aceite verificados pelo próprio modelo. Como não há código a entregar, uma nova fase reúne os resultados aprovados em uma resposta. O fluxo tem três fases (Figura~\ref{fig:fluxo}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={draw=black!60, fill=white, rounded corners=2pt, align=center,
+    text width=2.2cm, minimum height=0.95cm, inner sep=1.5pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  dec/.style={box, draw=azulFEI, fill=azulFEI!6, font=\sffamily\scriptsize\itshape},
+  arr/.style={-{Stealth[length=1.4mm]}, semithick, black!75},
+  lin/.style={semithick, black!75},
+  lbl/.style={font=\sffamily\fontsize{6}{7}\selectfont, text=black!80, inner sep=1pt},
+  ttl/.style={font=\sffamily\scriptsize\bfseries, text=azulFEI, anchor=north west, inner sep=0pt}
+]
+  % Colunas, linhas das caixas (y*) e linhas dos retornos (yr*)
+  \def\xa{1.27} \def\xb{4.075} \def\xc{6.88}
+  \def\yA{-0.81} \def\yAA{-2.14} \def\yrA{-1.475}
+  \def\yB{-3.605} \def\yBB{-4.935} \def\yrB{-4.27}
+  \def\yC{-6.40}
+  \colorlet{faixaA}{azulFEI!9}\colorlet{faixaB}{red!7}\colorlet{faixaC}{teal!10}
+  % Faixas das fases
+  \fill[faixaA, rounded corners=3pt] (0,0) rectangle (8.15,-2.715);
+  \fill[faixaB, rounded corners=3pt] (0,-2.795) rectangle (8.15,-5.51);
+  \fill[faixaC, rounded corners=3pt] (0,-5.59) rectangle (8.15,-6.975);
+  \node[ttl] at (0.12,-0.08) {A. Planejamento};
+  \node[ttl] at (0.12,-2.875) {B. Execução em loop};
+  \node[ttl] at (0.12,-5.67) {C. Criação da resposta final};
+  % A. Planejamento
+  \node[box] (a1) at (\xa,\yA) {Define os critérios de aceite finais};
+  \node[box] (a2) at (\xb,\yA) {Divide em tarefas com critérios de aceite próprios};
+  \node[box] (a3) at (\xc,\yA) {Valida o plano e os critérios das tarefas};
+  \node[box] (a4) at (\xc,\yAA) {Registra aprendizados};
+  \draw[arr] (a1) -- (a2);
+  \draw[arr] (a2) -- (a3);
+  \draw[arr] ([xshift=-5mm]a3.south) -- ([xshift=-5mm]\xc cm,\yrA cm) -- node[lbl, fill=faixaA] {reprovado} ([xshift=5mm]\xb cm,\yrA cm) -- ([xshift=5mm]a2.south);
+  \draw[arr] (a3) -- (a4);
+  % B. Execução em loop
+  \node[box] (b1) at (\xc,\yB) {Abre novo contexto com os aprendizados};
+  \node[box] (b2) at (\xb,\yB) {Resolve a tarefa};
+  \node[box] (b3) at (\xa,\yB) {Verifica critérios e validade técnica};
+  \node[box] (b4) at (\xa,\yBB) {Registra resultado e aprendizados};
+  \node[dec] (b5) at (\xb,\yBB) {Restam tarefas?};
+  \draw[arr] (a4) -- (b1);
+  \draw[arr] (b1) -- (b2);
+  \draw[arr] (b2) -- (b3);
+  \draw[arr] ([xshift=5mm]b3.south) -- ([xshift=5mm]\xa cm,\yrB cm) -- node[lbl, fill=faixaB] {reprovado} ([xshift=-5mm]\xb cm,\yrB cm) -- ([xshift=-5mm]b2.south);
+  \draw[arr] ([xshift=-5mm]b3.south) -- ([xshift=-5mm]b4.north);
+  \draw[arr] (b4) -- (b5);
+  \draw[arr] (b5.east) -- node[lbl, above] {sim} (\xc,\yBB) -- (b1.south);
+  % C. Criação da resposta final
+  \node[dec] (c1) at (\xb,\yC) {Critérios finais atendidos?};
+  \node[box] (c2) at (\xa,\yC) {Redige a resposta final};
+  \node[box] (c0) at (\xc,\yC) {Planeja tarefas adicionais para cumprir os critérios};
+  \draw[arr] (b5.south) -- node[lbl, right] {não} (c1.north);
+  \draw[arr] (c1.west) -- node[lbl, above] {sim} (c2.east);
+  \draw[arr] (c1.east) -- node[lbl, above] {não} (c0.west);
+  \draw[lin] (c0.north) -- (\xc,\yBB);
+\end{tikzpicture}
+\caption{Fluxo do \textit{Ralph Wiggum Loop} adaptado. O plano e cada tarefa têm até cinco tentativas.}\label{fig:fluxo}
+\end{figure}
+
+No Planejamento, o modelo define os critérios de aceite finais da resposta e divide a pergunta em tarefas, cada uma com critérios de aceite próprios. Outra chamada valida o plano e esses critérios; se reprovado, o plano volta ao planejamento com o \textit{feedback} do problema encontrado. Por fim, registra os primeiros aprendizados: anotações iniciais sobre o enunciado, como valores, unidades e alternativas.
+
+Na Execução em Loop, cada tarefa começa em uma janela de contexto vazia, que recebe só a descrição da tarefa e os aprendizados registrados, como as anotações iniciais e os resultados aprovados, o que busca mitigar o \textit{context rot}. O modelo resolve a tarefa, e outra chamada verifica sua validade técnica e os critérios de aceite. Uma tarefa reprovada é refeita com os motivos da rejeição e temperatura maior; a quinta reprovação encerra a execução com erro.
+
+Na Criação da Resposta Final, o modelo verifica se os resultados atendem aos critérios de aceite finais, planeja tarefas adicionais para os que faltarem e redige a resposta.
+
+\section{Configuração dos experimentos}
+
+Usamos o DeepSeek-V4-Flash-0731~\cite{deepseek}, com o raciocínio nativo (\textit{thinking}) desativado. Cada questão foi respondida pela inferência direta, em uma única chamada, e pela orquestrada, com as mesmas instruções. Só a alternativa final foi comparada ao gabarito. Foram 743 questões com resultado nos dois fluxos: 268 de vestibulares (ENEM, FUVEST, ITA e UNICAMP), 285 do MMLU~\cite{mmlu}, com cinco questões de cada uma de 57 disciplinas, e 190 do GPQA Diamond~\cite{gpqa}, de ciências em nível de pós-graduação.
+
+Na avaliação completa, as falhas de execução contam como erro. Nos pares sem falha, ambos entregaram alternativa válida, o que isola a qualidade das respostas. Também contamos os \textit{tokens} usados.
+
+\section{Resultados e discussão}
+
+Na avaliação completa, a inferência direta acertou 87,75\% das 743 questões e a orquestrada, 85,73\%, o que representa uma piora de 2,02~p.p.\ do \textit{Ralph Wiggum Loop} adaptado. Desconsiderando as falhas de execução, porém, a relação se inverte: nos 711 pares sem falha, a orquestrada acertou 89,45\%, contra 88,19\% da direta, uma melhora de 1,27~p.p. Ela corrigiu 35 erros da direta e errou 26 questões que a direta havia acertado, um saldo de nove acertos. A piora na avaliação completa, portanto, vem das falhas de execução, e não da qualidade das respostas concluídas.
+
+O efeito variou entre os conjuntos (Figura~\ref{fig:conjuntos}). Entre os três conjuntos, o GPQA Diamond teve o maior ganho sem falhas, mas concentrou 21 das 31 falhas do \textit{harness}, em questões das quais a direta acertou 17. No ITA, a vantagem persistiu mesmo contando as falhas. No MMLU, a perda se manteve após excluí-las.
+
+\begin{figure}[t]
+\centering
+% Adaptação da Figura 1 de analise/GRAFICOS_RESULTADOS_PAPER.md para uma coluna.
+\begin{tikzpicture}[x=0.32cm,y=0.48cm,font=\sffamily\footnotesize]
+  \definecolor{completa}{HTML}{545F6A}
+  \definecolor{condicional}{HTML}{0070A8}
+  \draw[completa,fill=completa!23,line width=.4pt] (-9.4,4.75) rectangle ++(.6,.28);
+  \node[anchor=west] at (-8.7,4.89) {Todos os pares};
+  \fill[condicional] (1.6,4.75) rectangle ++(.6,.28);
+  \node[anchor=west] at (2.3,4.89) {Pares sem falha};
+  \draw[black!55,thin] (0,-.50) -- (0,4.45);
+  % Nome, posição vertical, diferenças de acurácia e rótulos decimais.
+  \foreach \grupo/\y/\total/\valido/\a/\b in
+    {Global/4/-2.02/1.27/{−2,02}/{+1,27},
+     GPQA/3/-3.16/6.51/{−3,16}/{+6,51},
+     MMLU/2/-2.81/-2.13/{−2,81}/{−2,13},
+     Vestibulares/1/-.37/1.54/{−0,37}/{+1,54},
+     ITA/0/4.76/10.26/{+4,76}/{+10,26}} {
+    \node[anchor=east] at (-5.6,\y) {\grupo};
+    \draw[completa,fill=completa!23,line width=.4pt] (0,\y+.08) rectangle (\total,\y+.36);
+    \fill[condicional] (0,\y-.36) rectangle (\valido,\y-.08);
+    \ifdim\total pt<0pt
+      \node[anchor=east,inner sep=1pt,font=\sffamily\scriptsize] at (\total,\y+.22) {\a};
+    \else
+      \node[anchor=west,inner sep=1pt,font=\sffamily\scriptsize] at (\total,\y+.22) {\a};
+    \fi
+    \ifdim\valido pt<0pt
+      \node[anchor=east,inner sep=1pt,font=\sffamily\scriptsize] at (\valido,\y-.22) {\b};
+    \else
+      \node[anchor=west,inner sep=1pt,font=\sffamily\scriptsize] at (\valido,\y-.22) {\b};
+    \fi
+  }
+\end{tikzpicture}
+\caption{Diferença de acurácia (orquestrada menos direta), em p.p. Pares sem falha: 169/190 (GPQA), 282/285 (MMLU), 260/268 (vestibulares) e 39/42 (ITA).}\label{fig:conjuntos}
+\end{figure}
+
+Por área, sem falhas, o saldo foi de +14 acertos em exatas e tecnologia (372 questões), +2 em biológicas e saúde (101) e $-7$ em humanas e sociais (228). Em questões técnicas de maior complexidade, a orquestrada aumentou os acertos quando produziu resposta válida: +6,51~p.p.\ no GPQA Diamond e +10,26~p.p.\ no ITA.
+
+Das 31 falhas do \textit{harness} (a direta teve duas), 16 ocorreram após cinco reprovações da mesma tarefa e oito por saídas em formato inválido. A validação também deixou passar erros: em 20 das 26 perdas sem falha, nenhuma tarefa foi reprovada. Sem falhas, o \textit{harness} consumiu 98,36 vezes os \textit{tokens} da direta, cerca de 4,6 milhões por acerto líquido, e a duração mediana por questão passou de 1,75 para 37,24 segundos. Avaliou-se um único modelo, uma vez por fluxo, sem igualar o orçamento de \textit{tokens}.
+
+\section{Conclusão}
+
+Este trabalho investigou se os princípios do \textit{Ralph Wiggum Loop} podem ser adaptados para melhorar as respostas de um LLM fora da engenharia de \textit{software}. A resposta é afirmativa, mas restrita a casos específicos. A adaptação mostrou-se viável e teve melhor desempenho em questões técnicas de maior complexidade. A melhora, porém, não é universal. Humanas e sociais e o MMLU pioraram, e as falhas de execução anularam o ganho na avaliação completa, a um custo cerca de 98 vezes maior em \textit{tokens}. Assim, os princípios do \textit{Ralph Wiggum Loop} podem ser aplicados fora da engenharia de \textit{software}, mas seu benefício depende do tipo de pergunta e da redução das falhas de execução.
+
+\section{Referências}
+\printbibliography[heading=none]
+\end{document}
